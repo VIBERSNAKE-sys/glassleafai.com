@@ -182,6 +182,10 @@ footer .wrap{justify-content:space-between;flex-wrap:wrap;padding-block:2.1rem;g
 }
 @media(forced-colors:active){.button{border-color:ButtonText}.steps li:before{border-color:CanvasText}}
 
+.steps h3 a{text-decoration-line:underline}
+.steps h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.steps h3 a:focus-visible{outline:none}
+.steps h3 a:focus-visible::after{outline:3px solid #8a5110;outline-offset:5px;border-radius:5px}
 </style>
 </head>
 <body>
@@ -212,10 +216,10 @@ footer .wrap{justify-content:space-between;flex-wrap:wrap;padding-block:2.1rem;g
 <section class="wrap process" aria-labelledby="how">
 <div><h2 id="how">How it works</h2><svg aria-hidden="true" viewBox="0 -5 317 290" class="pot"><path d="M28 263Q150 248 288 263M14 271H222M252 270H301" stroke="#7ca58b" fill="none"/><path d="M99 178H224L206 260H119Z" fill="#80b49c" stroke="#184c41" stroke-width="3"/><path d="M109 195L126 252H196L206 195" fill="#c2d7ab" stroke="#174c40" stroke-width="1.5"/><path d="M161 198Q132 227 161 249Q190 227 161 198Z" fill="#398468" stroke="#174c40" stroke-width="2"/><path d="M161 203V246M147 220L161 233L175 220" fill="none" stroke="#ebd282" stroke-width="2"/><use href="#fern" transform="translate(159 184) rotate(-61) scale(0.75 0.75)" color="#619b63"/><use href="#fern" transform="translate(159 184) rotate(-34) scale(0.9 0.9)" color="#368055"/><use href="#fern" transform="translate(159 184) rotate(-14) scale(1 1)" color="#165548"/><use href="#fern" transform="translate(159 184) rotate(18) scale(-0.87 0.87)" color="#739d5b"/><use href="#fern" transform="translate(159 184) rotate(49) scale(-0.83 0.83)" color="#20664d"/><use href="#fern" transform="translate(159 184) rotate(77) scale(-0.62 0.62)" color="#518653"/><use href="#fiddle" transform="translate(142 185) rotate(-27) scale(1.11 1.11)" color="#194d42"/><use href="#fiddle" transform="translate(179 182) rotate(26) scale(-1.21 1.21)" color="#194d42"/><path d="M92 177h138v16h-138Z" fill="#c6954d" stroke="#194d42" stroke-width="3"/><path d="M95 183H227" fill="none" stroke="#fae8a0" stroke-width="2"/></svg></div>
 <ol class="steps" role="list">
-        <li><h3>Talk</h3><p>A free half-hour call. You tell me what's slowing your team down, and I'll give you a rough price.</p></li>
-        <li><h3>Audit</h3><p>I look at the work up close and write a short plan: what to try first, and what to leave alone.</p></li>
-        <li><h3>Build and train</h3><p>I set up the starter kit or build the tools, then train your people on their own work.</p></li>
-        <li><h3>Measure</h3><p>After a month, we look at the numbers. Whether it's saving time, and who's using it.</p></li>
+        <li><h3><a href="how-it-works.html#talk">Talk</a></h3><p>A free half-hour call. You tell me what's slowing your team down, and I'll give you a rough price.</p></li>
+        <li><h3><a href="how-it-works.html#audit">Audit</a></h3><p>I look at the work up close and write a short plan: what to try first, and what to leave alone.</p></li>
+        <li><h3><a href="how-it-works.html#build">Build and train</a></h3><p>I set up the starter kit or build the tools, then train your people on their own work.</p></li>
+        <li><h3><a href="how-it-works.html#measure">Measure</a></h3><p>After a month, we look at the numbers. Whether it's saving time, and who's using it.</p></li>
       </ol>
 </section>
 <section class="guard" aria-labelledby="guardrails"><div class="wrap">
