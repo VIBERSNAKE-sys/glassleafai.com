@@ -44,6 +44,17 @@
   --display-tracking-xl: -0.025em;
   --ly-scale: 1.06;
 }
+/* Short wide windows (a laptop's browser at 1440 x ~650): at 1280 and up the kit holds every section to
+   exactly one screen, so content a short window cannot hold ran over the next section (the chart over the
+   guardrails, the last step into About). Here, as the kit already does from 640 to 1279, a section keeps at
+   least its screen and grows past it instead; on a screen tall enough nothing changes. */
+@media (min-width: 1280px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing {
+    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+  }
+  :where(main > :is(section, .section):not(.hero, .section--hero), footer.closing) { display: flex; flex-direction: column; }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
 </style>
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
