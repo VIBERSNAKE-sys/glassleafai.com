@@ -112,17 +112,18 @@
   #guardrails .dg-node[data-id="draft"] .dg-ic { color: #143e34; }
   #guardrails .dg-node[data-id="read"] { box-shadow: 0 0 0 2px #dcae50, 0 0 0 6px color-mix(in oklab, #dcae50 24%, transparent); }
   #guardrails .dg-node[data-id="read"] .dg-logo { background: #f6e7c1; color: #8a6114; }
-  #guardrails .dg-node[data-id="sent"] .dg-logo { background: #1d7562; color: #f3f8f4; }
+  #guardrails .dg-node:is([data-id="sent"], [data-id="start"]) .dg-logo { background: #1d7562; color: #f3f8f4; }
+  #guardrails .dg-node[data-id="yes"] .dg-logo { background: #dfeae3; color: #4d7663; }
   #guardrails .dg-node:is([data-id="back"], [data-id="cost"]) { box-shadow: 0 0 0 1.5px #dcae50; }
   #guardrails .dg-node:is([data-id="back"], [data-id="cost"]) .dg-ic { color: #8a6114; }
   @media (min-width: 640px) and (max-width: 1023px) { #guardrails .dg-node--card { padding: 5px 12px 5px 5px; gap: 8px; } #guardrails .dg-logo { width: 28px; height: 28px; } }
-  #guardrails .panel { --p-h: 300px; --ground-bg: #153c32; background: #153c32; --calm: #1d7562; --calm-k: 40%; }
+  #guardrails .panel { --p-h: 380px; --ground-bg: #153c32; background: #153c32; --calm: #1d7562; --calm-k: 40%; }
   #guardrails .rule .t-card { font-weight: 500; }
   #guardrails .rule p + p { margin-top: var(--s-2); color: var(--ink); }
   #guardrails .rules { margin-top: var(--s-7); }
   @media (max-width: 639px) { #guardrails .rules { margin-top: 0; row-gap: var(--s-6); } }
-  /* 440 at least on a phone: a short one (375 x 667) squeezed the box to 352px, where "Costs you can see" lay on "Call notes" */
-  @media (max-width: 639px) { #guardrails .panel { --p-h: 440px; } }
+  /* Leave room for all six steps and the two review notes on a phone. */
+  @media (max-width: 639px) { #guardrails .panel { --p-h: 760px; } }
   /* desktop: each photograph runs down to the screen's padding line */
   @media (min-width: 1024px) {
     #what .frame { height: min(708px, calc(100svh - 192px)); }
@@ -167,7 +168,7 @@
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">Getting started</p>
-              <a href="how-it-works.html#talk">Talk<span>A free half-hour call</span></a>
+              <a href="how-it-works.html#discuss">Discuss<span>A free half-hour call</span></a>
               <a href="how-it-works.html#audit">Audit<span>A short written plan</span></a>
             </div>
             <div class="menu-col span-3">
@@ -239,13 +240,13 @@
         <p>Every project I set up follows these four guardrails.</p>
       </div>
       <div class="panel">
-        <div class="dg" data-diagram><script type="application/json">{"layout": "free", "ground": "none", "motion": {"pulse": "none"}, "alt": "Call notes become a draft, written by AI in a company account, and what it costs to run is shown to you. A person reads every draft: a yes sends the quote to the customer, a no sends it back for changes and a new draft.", "nodes": [{"id": "notes", "label": "Call notes", "sub": "Typed up after the call", "icon": "ui:file-text", "kind": "card", "at": [0.119, 0.44], "atCompact": [0.4, 0.07]}, {"id": "draft", "label": "AI draft", "sub": "In a company account", "icon": "ui:pen-line", "kind": "card", "tone": "accent", "at": [0.385, 0.44], "atCompact": [0.4, 0.33]}, {"id": "cost", "label": "Costs you can see", "icon": "ui:coins", "at": [0.385, 0.1], "atCompact": [0.76, 0.2]}, {"id": "read", "label": "A person reads it", "sub": "Before it goes out", "icon": "ui:user", "kind": "card", "at": [0.64, 0.44], "atCompact": [0.4, 0.67]}, {"id": "sent", "label": "Quote sent", "sub": "Only after a yes", "icon": "ui:check", "kind": "card", "at": [0.892, 0.44], "atCompact": [0.4, 0.89]}, {"id": "back", "label": "Back for changes", "icon": "ui:rotate-ccw", "at": [0.5125, 0.87], "atCompact": [0.76, 0.5]}], "edges": [{"from": "notes", "to": "draft"}, {"from": "draft", "to": "read"}, {"from": "read", "to": "sent"}, {"from": "read", "to": "back", "axis": "y", "idle": true}, {"from": "back", "to": "draft", "axis": "y", "idle": true}, {"from": "draft", "to": "cost", "axis": "y", "idle": true}]}</script></div>
+        <div class="dg" data-diagram><script type="application/json">{"layout": "free", "ground": "none", "motion": {"pulse": "none"}, "alt": "Call notes become a draft, written by AI in a company account, and what it costs to run is shown to you. A designated person reviews every draft: a yes sends the quote to the customer, a no sends it back for changes and a new draft. Once the customer says yes, the work begins.", "nodes": [{"id": "notes", "label": "Call notes", "sub": "Typed up after the call", "icon": "ui:file-text", "kind": "card", "at": [0.14, 0.2], "atCompact": [0.35, 0.05]}, {"id": "draft", "label": "AI draft", "sub": "In a company account", "icon": "ui:pen-line", "kind": "card", "tone": "accent", "at": [0.5, 0.2], "atCompact": [0.35, 0.22]}, {"id": "cost", "label": "Costs you can see", "icon": "ui:coins", "at": [0.34, 0.49], "atCompact": [0.85, 0.12]}, {"id": "read", "label": "Document review", "sub": "Before it goes out", "icon": "ui:user", "kind": "card", "at": [0.86, 0.2], "atCompact": [0.35, 0.49]}, {"id": "sent", "label": "Quote sent", "sub": "Only after a yes", "icon": "ui:check", "kind": "card", "at": [0.86, 0.8], "atCompact": [0.35, 0.63]}, {"id": "yes", "label": "Customer says yes", "sub": "Signs off on the quote", "icon": "ui:handshake", "kind": "card", "at": [0.5, 0.8], "atCompact": [0.35, 0.77]}, {"id": "start", "label": "Work begins", "sub": "On the agreed plan", "icon": "ui:wrench", "kind": "card", "tone": "accent", "at": [0.14, 0.8], "atCompact": [0.35, 0.91]}, {"id": "back", "label": "Back for changes", "icon": "ui:rotate-ccw", "at": [0.68, 0.49], "atCompact": [0.85, 0.35]}], "edges": [{"from": "notes", "to": "draft"}, {"from": "draft", "to": "read"}, {"from": "read", "to": "sent"}, {"from": "read", "to": "back", "axis": "y", "idle": true}, {"from": "back", "to": "draft", "axis": "y", "idle": true}, {"from": "draft", "to": "cost", "axis": "y", "idle": true}, {"from": "sent", "to": "yes"}, {"from": "yes", "to": "start"}]}</script></div>
       </div>
       </div>
       <div class="grid rules">
-        <article class="card card--open rule span-3"><p class="t-card">AI only in company accounts</p><p>Work data only goes into AI accounts your company owns. No personal ones.</p></article>
-        <article class="card card--open rule span-3"><p class="t-card">A person reads AI drafts</p><p>A person reads anything AI writes before it goes to a customer, an investor or a regulator.</p></article>
-        <article class="card card--open rule span-3"><p class="t-card">Limits on what AI does alone</p><p>AI that can act on its own, like sending email or changing files, gets tight limits.</p></article>
+        <article class="card card--open rule span-3"><p class="t-card">AI only in company accounts</p><p>Work data only goes into AI accounts your company owns, with training on your data turned off. Never personal accounts, and never free tools.</p></article>
+        <article class="card card--open rule span-3"><p class="t-card">A person reviews AI drafts</p><p>A designated person reviews anything AI writes before it goes to a customer, an investor or a regulator.</p></article>
+        <article class="card card--open rule span-3"><p class="t-card">People lead, AI assists</p><p>AI works alongside your team, with a person in charge. Before it sends an email or changes a file, someone on your team approves it.</p></article>
         <article class="card card--open rule span-3"><p class="t-card">AI costs you can see</p><p>You see what it costs to run, and you decide if it's worth it.</p></article>
       </div>
     </div>
@@ -261,7 +262,7 @@
             <p>From a free call to the numbers, a month after your team starts.</p>
           </div>
           <ol class="rows">
-            <li><a class="rows__link" href="how-it-works.html#talk"><span class="rows__name">Talk</span><p>A free half-hour call. You tell me what's slowing your team down, and I give you a rough price.</p><span class="rows__value">Free</span></a></li>
+            <li><a class="rows__link" href="how-it-works.html#discuss"><span class="rows__name">Discuss</span><p>A free half-hour call. You tell me what's slowing your team down, and I give you a rough price.</p><span class="rows__value">Free</span></a></li>
             <li><a class="rows__link" href="how-it-works.html#audit"><span class="rows__name">Audit</span><p>I look at the work up close and write a short plan: what to try first, and what to leave alone.</p><span class="rows__value">About two weeks</span></a></li>
             <li><a class="rows__link" href="how-it-works.html#build"><span class="rows__name">Build and train</span><p>I set up the starter kit or build the tools, then train your people on their own work.</p><span class="rows__value">Set in your plan</span></a></li>
             <li><a class="rows__link" href="how-it-works.html#measure"><span class="rows__name">Measure</span><p>We look at the numbers: whether it's saving time, and who's using it.</p><span class="rows__value">After a month</span></a></li>
@@ -306,7 +307,7 @@
           <p class="footer__lede">Practical AI for small businesses and startups, from St. Louis.</p>
         </div>
         <div class="span-2 start-5 footer__col"><h3>Services</h3><ul><li><a href="#what">What I do</a></li><li><a href="#guardrails">Guardrails</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="how-it-works.html#talk">Talk</a></li><li><a href="how-it-works.html#audit">Audit</a></li><li><a href="how-it-works.html#build">Build and train</a></li><li><a href="how-it-works.html#measure">Measure</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="how-it-works.html#discuss">Discuss</a></li><li><a href="how-it-works.html#audit">Audit</a></li><li><a href="how-it-works.html#build">Build and train</a></li><li><a href="how-it-works.html#measure">Measure</a></li></ul></div>
         <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#who">Connor Kinsella</a></li><li><a href="how-it-works.html">How it works</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:hello@glassleafai.com?subject=Glassleaf%20AI">hello@glassleafai.com</a></li><li>St. Louis, Missouri</li></ul></div>
       </div>
