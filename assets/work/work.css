@@ -190,3 +190,19 @@ main.ws > section.ws-sec.ground-surface { padding-top: var(--s-9); background: v
 #catalog-unrated > h3 { margin-top: var(--s-6); font-size: var(--t-card); }
 @media (max-width: 1023px) { .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 639px) { .catalog-grid { grid-template-columns: 1fr; } .seg button { padding-inline: 12px; } }
+
+/* Audit plan: wrap the written findings, with table scrolling on small screens. */
+.audit-filter[hidden] { display: none; }
+.audit-ledger, .audit-ranking { table-layout: fixed; min-width: 780px; font-size: var(--t-small); line-height: 1.55; }
+.audit-ledger th, .audit-ledger td, .audit-ranking th, .audit-ranking td { white-space: normal; padding: var(--s-4); }
+.audit-ledger th:nth-child(1) { width: 26%; }
+.audit-ledger th:nth-child(2) { width: 23%; }
+.audit-ledger th:nth-child(3) { width: 37%; }
+.audit-ledger th:nth-child(4) { width: 14%; }
+.audit-ranking { min-width: 940px; }
+.audit-ranking th:nth-child(1) { width: 6%; }
+.audit-ranking th:nth-child(2) { width: 33%; }
+.audit-ranking th:nth-child(3) { width: 15%; }
+.audit-ranking th:nth-child(4) { width: 21%; }
+.audit-ranking th:nth-child(5) { width: 14%; }
+.audit-ranking th:nth-child(6) { width: 11%; }
