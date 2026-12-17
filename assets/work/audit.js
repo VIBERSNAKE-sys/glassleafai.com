@@ -19,7 +19,7 @@
       { rank: 2, type: 'Automation, no AI', hours: 8, setupDays: 2, score: 4 },
       { rank: 3, type: 'AI', hours: 10, setupDays: 5, score: 2 }
     ],
-    aiDraftWrong: 2, goalPercent: 5, baselineWeeks: 2, freeAudits: 5
+    goalPercent: 5, baselineWeeks: 2, freeAudits: 5
   };
   const percent = (part, total) => Math.round(part / total * 100);
   function assert(ok, message) { if (!ok) throw new Error('Audit plan counts: ' + message); }
