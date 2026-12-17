@@ -199,10 +199,22 @@ main.ws > section.ws-sec.ground-surface { padding-top: var(--s-9); background: v
 .audit-ledger th:nth-child(2) { width: 23%; }
 .audit-ledger th:nth-child(3) { width: 37%; }
 .audit-ledger th:nth-child(4) { width: 14%; }
-.audit-ranking { min-width: 940px; }
+.audit-ranking { min-width: 860px; }
 .audit-ranking th:nth-child(1) { width: 6%; }
 .audit-ranking th:nth-child(2) { width: 33%; }
 .audit-ranking th:nth-child(3) { width: 15%; }
 .audit-ranking th:nth-child(4) { width: 21%; }
 .audit-ranking th:nth-child(5) { width: 14%; }
 .audit-ranking th:nth-child(6) { width: 11%; }
+/* Audit plan, phones and tablets: each row becomes a card and every cell carries its column heading, so results and scores need no sideways scroll. */
+@media (max-width: 1023px) {
+  .audit-ledger, .audit-ranking { min-width: 0; table-layout: auto; }
+  .audit-ledger, .audit-ledger tbody, .audit-ledger tr, .audit-ledger td,
+  .audit-ranking, .audit-ranking tbody, .audit-ranking tr, .audit-ranking td { display: block; width: 100%; }
+  .audit-ledger thead, .audit-ranking thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .audit-ledger tr[hidden], .audit-ranking tr[hidden] { display: none; }
+  .audit-ledger tbody tr, .audit-ranking tbody tr { padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line); }
+  .audit-ledger tbody tr:last-child, .audit-ranking tbody tr:last-child { border-bottom: 0; }
+  .audit-ledger td, .audit-ranking td { padding: var(--s-2) 0; border-bottom: 0; }
+  .audit-ledger td::before, .audit-ranking td::before { content: attr(data-label); display: block; margin-bottom: 2px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+}
