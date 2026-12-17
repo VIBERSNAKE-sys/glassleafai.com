@@ -1326,3 +1326,10 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 .stack-4 > * + * { margin-top: var(--s-4); }
 .stack-5 > * + * { margin-top: var(--s-5); }
 .stack-6 > * + * { margin-top: var(--s-6); }
+
+/* Leave room for Work samples beside the logo and call button on small laptops. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav__bar { gap: var(--s-4); }
+  .nav .nav__logo.gl-logo { font-size: 1.55rem; gap: .45rem; }
+  .nav .nav__logo.gl-logo svg.gl-mark { width: 2.1rem; }
+}

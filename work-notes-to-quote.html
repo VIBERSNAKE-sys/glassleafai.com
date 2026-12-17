@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glassleaf AI: sample work, job notes into a quote</title>
+<meta name="description" content="A sample for a made-up painting company: a small tool that turns rough job notes into a draft quote for a person to check.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Glassleaf AI: sample work, job notes into a quote">
+<meta property="og:description" content="A sample for a made-up painting company: a small tool that turns rough job notes into a draft quote for a person to check.">
+<meta property="og:image" content="https://glassleafai.com/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Glassleaf AI. AI your team will use, with rules you can see. A sunlit conservatory with a stained-glass leaf above the doors.">
+<meta property="og:url" content="https://glassleafai.com/work-notes-to-quote.html">
+<meta name="twitter:card" content="summary_large_image">
+<!-- the Glassleaf logo icons, unchanged from glassleafai.com -->
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2268%22%20height%3D%2268%22%20viewBox%3D%220%200%2068%2068%22%3E%0A%20%20%3Crect%20width%3D%2268%22%20height%3D%2268%22%20rx%3D%2215%22%20fill%3D%22%23143e34%22%2F%3E%0A%20%20%3Cg%20transform%3D%22scale(0.68)%22%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2233%22%20cy%3D%2233%22%20r%3D%2215%22%20fill%3D%22%23dcae50%22%2F%3E%0A%20%20%20%20%3Cpath%20fill%3D%22%2317675c%22%20d%3D%22M22%2076L27.895%2031.616L87%2012L76.808%2060.596C65.962%2077.791%2046.99%2084.33%2022%2076Z%22%2F%3E%0A%20%20%20%20%3Cpath%20fill%3D%22%236a9781%22%20d%3D%22M38.122%2044.436L43%2024L87%2012C87.81%2032.25%2084.191%2048.891%2076.808%2060.596Q55.497%2062.438%2038.122%2044.436Z%22%2F%3E%0A%20%20%20%20%3Cpath%20fill%3D%22%236a9781%22%20d%3D%22M22%2076C17.7247%2062.1876%2017.7756%2050.7544%2021.5837%2041.5584L31%2035L39%2029L38.122%2044.436Q27.355%2058.024%2022%2076Z%22%2F%3E%0A%20%20%20%20%3Cpath%20fill%3D%22%2317675c%22%20d%3D%22M27.895%2031.616L33%2032L41.5501%2021.5662C52.9896%2015.8536%2068.3985%2012.7295%2087%2012Q55.506%2022.498%2038.122%2044.436Q32.825%2038.948%2027.895%2031.616Z%22%2F%3E%0A%20%20%20%20%3Cpath%20fill%3D%22%23cee6cf%22%20d%3D%22M21.2684%2042.3472C22.8036%2038.3649%2025.0273%2034.7915%2027.895%2031.616C31.6286%2027.4813%2036.4544%2024.021%2042.2742%2021.2106A15%2015%200%201%201%2021.2684%2042.3472Z%22%2F%3E%0A%20%20%20%20%3Cpath%20fill%3D%22%236a9781%22%20d%3D%22M12%2087C14.1%2082.6%2016.6931%2077.5856%2020.892%2072.104L23.7827%2072.8978L24.1734%2076.6917C21.56%2080.417%2017.25%2084.6%2012%2087Z%22%2F%3E%0A%20%20%20%20%3Cpath%20fill%3D%22%23cee6cf%22%20d%3D%22M20.892%2072.104C26.4488%2064.8498%2033.9562%2056.8401%2042.5714%2048.6648L43.62%2047.91L46.28%2050.26L45.6322%2051.1514C36.5531%2060.6467%2029.6295%2068.9139%2024.1734%2076.6917C23.4541%2076.4737%2022.7296%2076.2432%2022%2076C21.5913%2074.6796%2021.2222%2073.381%2020.892%2072.104Z%22%2F%3E%0A%20%20%20%20%3Cpath%20fill%3D%22%23f3f8f4%22%20d%3D%22M42.5714%2048.6648C55.7877%2036.1232%2071.6113%2023.1918%2087%2012C69.5949%2027.4712%2056.1635%2040.1375%2045.6322%2051.1514Q44.0876%2049.9795%2042.5714%2048.6648Z%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f3f8f4">
+<link rel="canonical" href="https://glassleafai.com/work-notes-to-quote.html">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/work/work.css">
+<style>
+:root {
+  --p-bg: #f3f8f4; --p-surface: #e3f0e8; --p-ink: #153c32; --p-muted: #546e66;
+  --p-accent: #17675c; --p-accent-ink: #f3f8f4; --p-action: #17675c; --p-action-ink: #f3f8f4;
+  --p-inv-bg: #153c32; --p-inv-surface: #24483e; --p-inv-ink: #f3f8f4; --p-inv-muted: #a7b7b0;
+  --p-inv-accent: #f3f8f4; --p-inv-accent-ink: #153c32; --p-inv-action: #f3f8f4; --p-inv-action-ink: #153c32;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+  --display-tracking-xl: -0.025em;
+  --ly-scale: 1.06;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<!-- page CSS -->
+<style>
+  /* The Glassleaf logo, kept exactly as glassleafai.com draws it: the leaf-and-sun mark and the
+     Young Serif wordmark in fern green, at the live site's sizes and spacing. */
+  @font-face { font-family: "Young Serif"; font-weight: 400; font-style: normal; font-display: swap; src: url(assets/brand/young-serif-400.woff2) format("woff2"); }
+  .nav__logo.gl-logo { font-family: "Young Serif", Georgia, serif; font-weight: 400; color: #153c32; line-height: 1.13; letter-spacing: -.03em; font-size: 1.8rem; gap: .65rem; white-space: nowrap; }
+  .nav__logo.gl-logo svg.gl-mark { width: 2.55rem; height: 2.7rem; flex: none; }
+  @media (max-width: 940px) { .nav__logo.gl-logo { font-size: 1.55rem; gap: .45rem; } .nav__logo.gl-logo svg.gl-mark { width: 2.1rem; } }
+  @media (max-width: 540px) { .nav__logo.gl-logo { font-size: 1.36rem; gap: .42rem; } .nav__logo.gl-logo svg.gl-mark { width: 1.92rem; height: 2.25rem; } }
+  @media (max-width: 380px) { .nav__logo.gl-logo { font-size: 1.22rem; gap: .3rem; } }
+  /* a phone keeps the logo at its own size: the main button moves into the menu sheet, the hero carries it */
+  @media (max-width: 639px) { .nav:not(.is-open) .nav__actions { display: none; } .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; } }
+
+</style>
+</head>
+<body>
+<!-- type: service, a Glassleaf AI work sample page (work-notes-to-quote.html). Shell, palette and type as credits.html;
+     the samples are for made-up businesses with invented data, and say so on the page. -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo gl-logo" href="index.html" aria-label="Glassleaf AI, home"><svg viewBox="12 12 75.112 75" aria-hidden="true" class="gl-mark"><circle cx="33" cy="33" r="15" fill="#dcae50"/><path fill="#143e34" d="M22 76L27.895 31.616L87 12L76.808 60.596C65.962 77.791 46.99 84.33 22 76Z"/><path fill="#17675c" d="M38.122 44.436L43 24L87 12C87.81 32.25 84.191 48.891 76.808 60.596Q55.497 62.438 38.122 44.436Z"/><path fill="#6a9781" d="M22 76C17.7247 62.1876 17.7756 50.7544 21.5837 41.5584L31 35L39 29L38.122 44.436Q27.355 58.024 22 76Z"/><path fill="#104f47" d="M27.895 31.616L33 32L41.5501 21.5662C52.9896 15.8536 68.3985 12.7295 87 12Q55.506 22.498 38.122 44.436Q32.825 38.948 27.895 31.616Z"/><path fill="#cee6cf" d="M21.2684 42.3472C22.8036 38.3649 25.0273 34.7915 27.895 31.616C31.6286 27.4813 36.4544 24.021 42.2742 21.2106A15 15 0 1 1 21.2684 42.3472Z"/><path fill="#143e34" d="M12 87C14.1 82.6 16.6931 77.5856 20.892 72.104L23.7827 72.8978L24.1734 76.6917C21.56 80.417 17.25 84.6 12 87Z"/><path fill="#17675c" d="M20.892 72.104C26.4488 64.8498 33.9562 56.8401 42.5714 48.6648Q44.0876 49.9795 45.6322 51.1514C36.5531 60.6467 29.6295 68.9139 24.1734 76.6917C23.4541 76.4737 22.7296 76.2432 22 76C21.5913 74.6796 21.2222 73.381 20.892 72.104Z"/><path fill="#6a9781" d="M42.5714 48.6648C55.7877 36.1232 71.6113 23.1918 87 12C69.5949 27.4712 56.1635 40.1375 45.6322 51.1514Q44.0876 49.9795 42.5714 48.6648Z"/></svg>Glassleaf AI</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="index.html#what">Services</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#guardrails">Guardrails</a></div>
+      <div class="nav__item"><a class="nav__link" href="work.html" aria-current="page">Work samples</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="how-it-works.html">Process <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Getting started</p>
+              <a href="how-it-works.html#discuss">Discuss<span>A free half-hour call</span></a>
+              <a href="how-it-works.html#audit">Audit<span>A short written plan</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">The work</p>
+              <a href="how-it-works.html#build">Build and train<span>Tools set up, people trained</span></a>
+              <a href="how-it-works.html#measure">Measure<span>The numbers after a month</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="how-it-works.html">
+              
+              <span class="t-card">How it works</span>
+              <span class="t-small muted">Every step, its time and cost</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="index.html#who">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="mailto:hello@glassleafai.com?subject=Free%20call">Request a free call</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top" class="ws">
+  <section class="ws-sec" aria-labelledby="ws-h">
+    <div class="wrap">
+      <a class="ws-back" href="work.html">&larr; All work samples</a>
+      <div class="ws-intro">
+        <span class="ws-tag">Sample work for a made-up business</span>
+        <h1 id="ws-h">Job notes into a quote, in seconds</h1>
+        <p class="t-lead">Tern &amp; Ladder Painting is a small house-painting company I made up for this sample. The owner used to type up quotes at night from notes scribbled on site, about 25 minutes each. This is the kind of small tool I'd build to turn those notes into a quote they only need to check.</p>
+      </div>
+      <p class="ws-note">I made up the business, the customers and the prices. To keep this demo private and free, it runs in your browser with simple rules, and nothing you type leaves this page. The real tool would use an AI model in the company's own account, which copes with much messier notes than this.</p>
+    </div>
+  </section>
+
+  <section class="ws-sec" aria-labelledby="try-h">
+    <div class="wrap">
+      <div class="ws-head">
+        <h2 id="try-h">Try it</h2>
+        <p>Pick a set of notes, or write your own. Rooms work best as length x width, like "bedroom 12x12 walls + ceiling".</p>
+      </div>
+      <div class="qt">
+        <div class="ws-panel qt__in">
+          <div class="ws-panel__bar">
+            <strong>Notes from the site visit</strong>
+            <div class="seg" role="group" aria-label="Example notes">
+              <button type="button" data-preset="0" aria-pressed="true">Example 1</button>
+              <button type="button" data-preset="1" aria-pressed="false">Example 2</button>
+              <button type="button" data-preset="2" aria-pressed="false">Example 3</button>
+            </div>
+          </div>
+          <div class="ws-panel__body">
+            <label class="sr-only" for="qt-notes">Job notes</label>
+            <textarea id="qt-notes" class="qt__notes" rows="9" spellcheck="false"></textarea>
+            <div class="qt__actions">
+              <button type="button" class="btn btn--primary" id="qt-go">Turn into a quote</button>
+              <span class="qt__hint">Rates used: walls $1.60 and ceilings $1.10 a square foot, doors $85, trim $2.25 a foot, patches $45, plus 15% for prep and materials.</span>
+            </div>
+          </div>
+        </div>
+        <div class="ws-panel qt__out" aria-live="polite">
+          <div class="ws-panel__bar"><strong>Draft quote</strong><span id="qt-status">Not sent</span></div>
+          <div class="ws-panel__body" id="qt-out"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ws-sec ground-surface" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="ws-head">
+        <h2 id="how-h">How the real tool works</h2>
+        <p>It follows the same four guardrails as everything I set up.</p>
+      </div>
+      <div class="ws-cols">
+        <div>
+          <h3>What it does</h3>
+          <ul class="ticks">
+            <li>The owner types or dictates notes on site, the same way they always have.</li>
+            <li>AI reads the notes and pulls out the rooms, sizes and extras.</li>
+            <li>The prices come from the company's own price list, never from the AI.</li>
+            <li>Anything unclear, like "trim maybe?", goes on a list to check instead of a guess on the quote.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What stays the same</h3>
+          <ul class="ticks">
+            <li>Nothing goes to a customer until the owner has read it and said yes.</li>
+            <li>It runs in an AI account the company owns, and costs a few dollars a month, which they can see.</li>
+            <li>It can draft a quote, but it can't send email or change the price list on its own.</li>
+            <li>Before anyone relied on it, I ran it on 30 old jobs where the owner's real quote was known, and every difference went on a list for the owner to look at.</li>
+            <li>In this made-up example, a quote went from about 25 minutes of typing to about 5 minutes of checking.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ws-sec" aria-labelledby="next-h" style="padding-top: var(--s-9)">
+    <div class="wrap">
+      <div class="ws-cta">
+        <div>
+          <h2 id="next-h">Typing up the same thing every night?</h2>
+          <p>Quotes, follow-up emails, job summaries, intake forms. If it starts as notes and ends as a document, there's a good chance a small tool can do the first draft.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:hello@glassleafai.com?subject=Free%20call">Request a free call</a>
+          <a class="btn btn--secondary" href="work.html">More samples</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Every project starts with a free call</h2><p class="t-lead">One email is enough to start. I'll ask a few questions, and we'll find a time to talk.</p></div>
+        <a class="btn btn--primary" href="mailto:hello@glassleafai.com?subject=Free%20call">Request a free call<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo gl-logo" href="index.html" aria-label="Glassleaf AI, home"><svg viewBox="12 12 75.112 75" aria-hidden="true" class="gl-mark"><circle cx="33" cy="33" r="15" fill="#dcae50"/><path fill="#143e34" d="M22 76L27.895 31.616L87 12L76.808 60.596C65.962 77.791 46.99 84.33 22 76Z"/><path fill="#17675c" d="M38.122 44.436L43 24L87 12C87.81 32.25 84.191 48.891 76.808 60.596Q55.497 62.438 38.122 44.436Z"/><path fill="#6a9781" d="M22 76C17.7247 62.1876 17.7756 50.7544 21.5837 41.5584L31 35L39 29L38.122 44.436Q27.355 58.024 22 76Z"/><path fill="#104f47" d="M27.895 31.616L33 32L41.5501 21.5662C52.9896 15.8536 68.3985 12.7295 87 12Q55.506 22.498 38.122 44.436Q32.825 38.948 27.895 31.616Z"/><path fill="#cee6cf" d="M21.2684 42.3472C22.8036 38.3649 25.0273 34.7915 27.895 31.616C31.6286 27.4813 36.4544 24.021 42.2742 21.2106A15 15 0 1 1 21.2684 42.3472Z"/><path fill="#143e34" d="M12 87C14.1 82.6 16.6931 77.5856 20.892 72.104L23.7827 72.8978L24.1734 76.6917C21.56 80.417 17.25 84.6 12 87Z"/><path fill="#17675c" d="M20.892 72.104C26.4488 64.8498 33.9562 56.8401 42.5714 48.6648Q44.0876 49.9795 45.6322 51.1514C36.5531 60.6467 29.6295 68.9139 24.1734 76.6917C23.4541 76.4737 22.7296 76.2432 22 76C21.5913 74.6796 21.2222 73.381 20.892 72.104Z"/><path fill="#6a9781" d="M42.5714 48.6648C55.7877 36.1232 71.6113 23.1918 87 12C69.5949 27.4712 56.1635 40.1375 45.6322 51.1514Q44.0876 49.9795 42.5714 48.6648Z"/></svg>Glassleaf AI</a>
+          <p class="footer__lede">Practical AI for small businesses and startups, from St. Louis.</p>
+        </div>
+        <div class="span-2 start-5 footer__col"><h3>Services</h3><ul><li><a href="index.html#what">What I do</a></li><li><a href="work.html">Work samples</a></li><li><a href="index.html#guardrails">Guardrails</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="how-it-works.html#discuss">Discuss</a></li><li><a href="how-it-works.html#audit">Audit</a></li><li><a href="how-it-works.html#build">Build and train</a></li><li><a href="how-it-works.html#measure">Measure</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="index.html#who">Connor Kinsella</a></li><li><a href="index.html#how">Process overview</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:hello@glassleafai.com?subject=Glassleaf%20AI">hello@glassleafai.com</a></li><li>St. Louis, Missouri</li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Glassleaf AI LLC</span>
+        <a class="credits" href="credits.html">Site credits</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="assets/work/quote.js" defer></script>
+</body>
+</html>
