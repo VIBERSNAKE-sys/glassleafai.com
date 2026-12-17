@@ -4,9 +4,9 @@
   'use strict';
   const audit = {
     officePeople: 11, homes: 400, requestWeeks: 6, requests: 212, viaPortal: 151,
-    stuck: 18, stuckAfterHours: 18, stuckDays: 3, medianHoursToAssign: 3,
-    inboxWeeks: 2, inbox: 184, fourQuestions: 138, questionKinds: 4, deskHours: 20,
-    statementHours: 13, copyingHours: 9, invoiceMonths: 3, invoices: 260,
+    workOrderIn2Days: 176, slow: 36, waitingOnOwner: 29, businessDays: 2,
+    inboxWeeks: 2, inbox: 184, fourQuestions: 138, questionKinds: 4, leasingDeskHours: 20,
+    statementHours: 15, copyingHours: 11, invoiceMonths: 3, invoices: 260,
     onTime: 213, invoiceDays: 10, lateVendors: 3,
     claimsTotal: 6, held: 2, partly: 2, didntHold: 2,
     claims: [
@@ -15,29 +15,30 @@
       { id: 5, result: 'partly' }, { id: 6, result: 'didntHold' }
     ],
     fixes: [
-      { rank: 1, type: 'Process fix', hours: 6, setupDays: 0.5, score: 12 },
+      { rank: 1, type: 'Process fix', hours: 6, setupDays: 1, score: 6 },
       { rank: 2, type: 'Automation, no AI', hours: 8, setupDays: 2, score: 4 },
       { rank: 3, type: 'AI', hours: 10, setupDays: 5, score: 2 }
     ],
-    aiChecked: 50, aiWrong: 4, goalPercent: 2, baselineWeeks: 2, freeAudits: 5
+    aiDraftWrong: 2, goalPercent: 5, baselineWeeks: 2, freeAudits: 5
   };
   const percent = (part, total) => Math.round(part / total * 100);
   function assert(ok, message) { if (!ok) throw new Error('Audit plan counts: ' + message); }
   Object.entries(audit).forEach(([key, value]) => {
     if (typeof value === 'number') assert(Number.isInteger(value) && value > 0, key + ' is a positive whole count');
   });
-  assert(audit.viaPortal <= audit.requests && audit.stuck <= audit.requests, 'repair subsets');
-  assert(audit.stuckAfterHours === audit.stuck, 'all stuck requests arrived after hours');
-  assert(audit.fourQuestions <= audit.inbox && audit.aiChecked <= audit.inbox && audit.aiWrong <= audit.aiChecked, 'inbox and AI review subsets');
+  assert(audit.viaPortal <= audit.requests && audit.workOrderIn2Days <= audit.requests, 'repair subsets');
+  assert(audit.slow === audit.requests - audit.workOrderIn2Days, 'slow requests are the rest');
+  assert(audit.waitingOnOwner <= audit.slow, 'waiting on owner is part of the slow requests');
+  assert(audit.fourQuestions <= audit.inbox, 'inbox subsets');
   assert(audit.copyingHours <= audit.statementHours && audit.fixes[1].hours <= audit.copyingHours, 'statement hours');
-  assert(audit.fixes[2].hours <= audit.deskHours, 'leasing hours');
+  assert(audit.fixes[2].hours <= audit.leasingDeskHours, 'leasing hours');
   assert(audit.onTime <= audit.invoices && audit.lateVendors <= audit.invoices - audit.onTime, 'invoice subsets');
   assert(audit.held + audit.partly + audit.didntHold === audit.claimsTotal, 'claim totals');
   assert(audit.claims.length === audit.claimsTotal && new Set(audit.claims.map(claim => claim.id)).size === audit.claimsTotal, 'six unique claims');
   ['held', 'partly', 'didntHold'].forEach(result => {
     assert(audit.claims.filter(claim => claim.result === result).length === audit[result], result + ' claim count');
   });
-  assert(percent(audit.viaPortal, audit.requests) === 71 && percent(audit.stuck, audit.requests) === 8 && percent(audit.fourQuestions, audit.inbox) === 75 && percent(audit.onTime, audit.invoices) === 82, 'rounded percentages');
+  assert(percent(audit.viaPortal, audit.requests) === 71 && percent(audit.workOrderIn2Days, audit.requests) === 83 && percent(audit.waitingOnOwner, audit.requests) === 14 && percent(audit.fourQuestions, audit.inbox) === 75 && percent(audit.onTime, audit.invoices) === 82, 'rounded percentages');
   assert(audit.fixes.length === 3, 'three ranked fixes');
   audit.fixes.forEach((fix, index) => {
     assert(fix.rank === index + 1 && fix.hours > 0 && fix.setupDays > 0, 'rank and positive estimates');
@@ -46,14 +47,15 @@
   });
   const aiFixes = audit.fixes.filter(fix => fix.type === 'AI').length;
   assert(aiFixes === 1, 'exactly one AI fix');
-  assert(audit.goalPercent < percent(audit.stuck, audit.requests), 'goal below starting percentage');
+  assert(audit.goalPercent < percent(audit.waitingOnOwner, audit.requests), 'goal below starting percentage');
   if (typeof document === 'undefined') return;
 
   const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'];
   const title = word => word[0].toUpperCase() + word.slice(1);
   const values = Object.assign({}, audit, {
     portalPercent: percent(audit.viaPortal, audit.requests) + '%',
-    stuckPercent: percent(audit.stuck, audit.requests) + '%',
+    workOrderPercent: percent(audit.workOrderIn2Days, audit.requests) + '%',
+    waitingPercent: percent(audit.waitingOnOwner, audit.requests) + '%',
     questionsPercent: percent(audit.fourQuestions, audit.inbox) + '%',
     onTimePercent: percent(audit.onTime, audit.invoices) + '%',
     goalPercent: audit.goalPercent + '%', aiFixes, fixesTotal: audit.fixes.length,
@@ -61,7 +63,7 @@
     inboxWeeksTitle: title(words[audit.inboxWeeks]), invoiceMonthsTitle: title(words[audit.invoiceMonths]),
     lateVendorsTitle: title(words[audit.lateVendors]), lateVendorsWord: words[audit.lateVendors],
     questionKindsWord: words[audit.questionKinds], baselineWeeksWord: words[audit.baselineWeeks],
-    freeAuditsWord: words[audit.freeAudits], fix1DaysWord: audit.fixes[0].setupDays === 0.5 ? 'half a day' : audit.fixes[0].setupDays + ' days'
+    freeAuditsWord: words[audit.freeAudits], fix1DaysWord: audit.fixes[0].setupDays === 0.5 ? 'half a day' : audit.fixes[0].setupDays + (audit.fixes[0].setupDays === 1 ? ' day' : ' days')
   });
   audit.fixes.forEach(fix => {
     values['fix' + fix.rank + 'Rank'] = fix.rank;
