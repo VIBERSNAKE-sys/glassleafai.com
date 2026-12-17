@@ -78,7 +78,7 @@ main.ws > section.ws-sec.ground-surface { padding-top: var(--s-9); background: v
 .ws-table td.bad { background: #fdf0ef; color: #8f2b22; }
 .ws-table td.fixed { background: #e6f3ee; color: #0c5446; }
 .ws-table td.flag { background: #fbf1d9; color: #5c410c; }
-.ws-table tr.dup td { color: #9aa8a3; text-decoration: line-through; text-decoration-color: #c9908a; }
+.ws-table tr.dup td { color: #63716b; text-decoration: line-through; text-decoration-color: #c9908a; }
 .ws-table tr.dup td.rownum { text-decoration: none; }
 .ws-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
 .ws-pill--dup { background: #fdf0ef; color: #8f2b22; }

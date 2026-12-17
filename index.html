@@ -135,9 +135,12 @@
     #how .develop { aspect-ratio: auto; height: clamp(200px, calc(100svh - 800px), 420px); }
     footer.closing .closing__cta > .close__media { min-height: 88px; }
   }
-  /* a phone: services and process take two screens, their photographs grow into the second */
+  /* a phone: keep services and guardrails sized to their content */
   @media (max-width: 639px) {
-    #what .frame { aspect-ratio: auto; height: 680px; }
+    main > section:is(#what, #guardrails) { min-height: 0; }
+    main > section#guardrails > .wrap { grid-template-rows: auto auto; row-gap: var(--s-7); }
+    #what .frame { aspect-ratio: 4 / 3; height: auto; }
+    #how .rows__value { white-space: nowrap; max-width: none; }
     #how .develop { aspect-ratio: auto; height: 440px; }
   }
 

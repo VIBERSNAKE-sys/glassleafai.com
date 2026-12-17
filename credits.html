@@ -114,6 +114,15 @@
     .detail > p:not(.detail__head) { margin-top: var(--s-2); }
     main > section.g2 .detail-row > div + div { margin-top: var(--s-5); }
   }
+  main#top > p .link::after { content: none; }
+  main#top > p .link::before { content: "\2190"; display: inline-block; text-decoration: none; transition: transform var(--dur) var(--ease); }
+  @media (hover: hover) and (pointer: fine) { main#top > p .link:hover::before { transform: translateX(-3px); } }
+  .credits-list li + li { margin-top: var(--s-4); }
+  .credits-list h2 { margin-top: var(--s-7); }
+  @media (max-width: 639px) {
+    main > section.credits-list, footer#contact { min-height: 0; }
+    footer#contact > .wrap { grid-template-rows: auto auto; row-gap: var(--s-7); }
+  }
   main#top { padding-top: calc(var(--nav) + 48px); padding-inline: var(--pad); }
   @media (max-width: 639px) { main#top { padding-top: calc(var(--nav) + 24px); } }
 </style>
@@ -173,7 +182,7 @@
     <h1 id="credits-h">Photograph credits</h1>
     <ul>
       <li><a href="https://commons.wikimedia.org/wiki/File:JewelBox2013.jpg">Marcus Qwertyus</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Ruler_and_laptop_on_a_desk_(Unsplash).jpg">Oli Dale olidale</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Ruler_and_laptop_on_a_desk_(Unsplash).jpg">Oli Dale olidale</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Warm_cup_of_coffee_on_a_table_at_a_cafe.jpg">Shixart1985</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, cropped; on the home page it starts in black and white and develops into colour</li>
       <li><a href="https://commons.wikimedia.org/wiki/File:St_Louis_Gateway_Arch.jpg">Bev Sykes from Davis, CA, USA</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:ForestParkFootbridge.JPG">Kitz000 - Matt Kitces</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>

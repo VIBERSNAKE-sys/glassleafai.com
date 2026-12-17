@@ -18,7 +18,13 @@ export default function (root, opts, lib) {
   const text = root.matches('p, h2, h3, blockquote') ? root : (root.querySelector('.mo-wh__text') || [...root.querySelectorAll('p, h2, h3, blockquote')].find(p => !p.matches('.t-label, .t-small, .muted')));
   if (!text) return {};
   root.classList.add('mo-wh');
+  const sentence = text.textContent.replace(/\s+/g, ' ').trim();
   const words = lib.split(text, 'words').map(i => i.parentElement);
+  text.removeAttribute('aria-label');
+  const accessibleText = document.createElement('span');
+  accessibleText.className = 'sr-only';
+  accessibleText.textContent = sentence;
+  text.append(accessibleText);
   if (lib.reduced()) { words.forEach(w => w.classList.add('is-on')); root.classList.add('is-done'); return {}; }
   const from = opts.from ?? 0.85, to = opts.to ?? 0.45;
   let n = -1;
