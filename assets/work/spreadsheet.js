@@ -26,8 +26,8 @@
     { c: ["Lena Ortiz", "Missing", "Webster Groves", "2024-01-15", "Toilet repair", "Call before noon"], fixed: [2, 3, 5], flag: [1], status: ["flag", "Check: no phone number"] },
     { c: ["Marcus Webb", "(314) 555-0187", "Kirkwood", "2024-06-11", "Drain cleaning", ""], fixed: [1, 4], status: ["ok", "Rows 3 and 5 merged"] },
     { c: ["Priya Shah", "(314) 555-0110", "St. Louis", "2023-11-02", "Sump pump", "Call before noon"], fixed: [1, 2, 3, 5], status: ["ok", "Tidied, town checked"] },
-    { c: ["Sam Iqbal", "(314) 555-0129", "St. Louis", "2024-08-21", "Leak repair", ""], fixed: [1, 2, 3], status: ["flag", "Check: same person as the next row? Tidied, town checked"] },
-    { c: ["S. Iqbal", "(314) 555-0129", "St. Louis", "Aug 21, year unclear", "Leak repair", ""], fixed: [2, 4], flag: [3], status: ["flag", "Check: same person as the row above? Tidied, town checked"] },
+    { c: ["Sam Iqbal", "(314) 555-0129", "St. Louis", "2024-08-21", "Leak repair", ""], fixed: [1, 2, 3], status: ["flag", "Same phone as S. Iqbal. Check: same person? Town checked"] },
+    { c: ["S. Iqbal", "(314) 555-0129", "St. Louis", "Aug 21, year unclear", "Leak repair", ""], fixed: [2, 4], flag: [3], status: ["flag", "Same phone as Sam Iqbal. Check: same person? Town checked"] },
     { c: ["Tom & Jo Fenn", "(314) 555-0163", "Missing", "Feb 2024, day unclear", "Water heater", "New tank in 2022"], flag: [2, 3], status: ["flag", "Check: no town, Feb 30 isn't a date"] }
   ];
 
