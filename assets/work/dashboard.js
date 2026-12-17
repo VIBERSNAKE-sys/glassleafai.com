@@ -90,7 +90,7 @@
       if (k % every === 0 || k === rows.length - 1 && every === 1) el("text", { x: x0 + band / 2, y: H - 6, "text-anchor": "middle" }, svg).textContent = r.week;
       const hit = el("rect", { class: "hit", x: x0, y: m.t - 20, width: band, height: ph + 20, tabindex: 0, role: "img",
         "aria-label": `Week of ${r.week}: ${r.kept} kept, ${r.miss} no-shows` }, g);
-      hook(g, `<b>Week of ${r.week}</b><i style="background:${KEPT}"></i>Kept: ${r.kept}<br><i style="background:${MISS}"></i>No-shows: ${r.miss} (${pct(r.miss, r.booked)})<br>Collected: ${usd(r.rev)}`);
+      hook(g, `<b>Week of ${r.week}</b><i style="background:${KEPT}"></i>Kept: ${r.kept}<br><i style="background:${MISS}"></i>No-shows: ${r.miss} (${pct(r.miss, r.booked)})<br>Billed: ${usd(r.rev)}`);
     });
     const at = rows.findIndex((r) => r.i === REMINDERS);
     if (at > 0) {
@@ -129,11 +129,11 @@
     $("db-tiles").innerHTML =
       `<div class="db__tile"><p>Appointments kept</p><p class="v">${fmt(kept)}</p><p class="d">of ${fmt(booked)} booked</p></div>` +
       `<div class="db__tile"><p>No-show rate</p><p class="v">${pct(miss, booked)}</p><p class="d">It was <b>${before()}</b> in the 6 weeks before reminder texts</p></div>` +
-      `<div class="db__tile"><p>Collected</p><p class="v">${usd(rev)}</p><p class="d">over ${weeks} weeks</p></div>` +
+      `<div class="db__tile"><p>Billed</p><p class="v">${usd(rev)}</p><p class="d">over ${weeks} weeks</p></div>` +
       `<div class="db__tile"><p>Most no-shows</p><p class="v">${DAYNAMES[top]}</p><p class="d">${days[top]} of ${miss} no-shows</p></div>`;
     drawWeeks(rows);
     drawDays(days);
-    let t = '<caption class="sr-only">Weekly numbers</caption><thead><tr><th scope="col">Week of</th><th class="num" scope="col">Booked</th><th class="num" scope="col">Kept</th><th class="num" scope="col">No-shows</th><th class="num" scope="col">No-show rate</th><th class="num" scope="col">Collected</th></tr></thead><tbody>';
+    let t = '<caption class="sr-only">Weekly numbers</caption><thead><tr><th scope="col">Week of</th><th class="num" scope="col">Booked</th><th class="num" scope="col">Kept</th><th class="num" scope="col">No-shows</th><th class="num" scope="col">No-show rate</th><th class="num" scope="col">Billed</th></tr></thead><tbody>';
     rows.forEach((r) => (t += `<tr><td>${r.week}${r.i === REMINDERS ? " (reminders start)" : ""}</td><td class="num">${r.booked}</td><td class="num">${r.kept}</td><td class="num">${r.miss}</td><td class="num">${pct(r.miss, r.booked)}</td><td class="num">${usd(r.rev)}</td></tr>`));
     $("db-table").innerHTML = t + "</tbody>";
   }

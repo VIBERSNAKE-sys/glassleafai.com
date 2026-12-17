@@ -161,6 +161,19 @@
     .fact__value { font-size: var(--t-h3); margin-top: var(--s-1); }
     .fact__note { margin-top: var(--s-1); }
   }
+  /* Desktop spacing follows the content rather than reserving full screens. */
+  @media (min-width: 1024px) {
+    main > section.section.g2, main > section#plan {
+      height: auto; min-height: 0; padding-block: 72px 48px;
+    }
+    main > section.section.g2 > .wrap, main > section#plan > .wrap { height: auto; }
+    main > section.section.g2 > .wrap { grid-template-rows: auto auto; row-gap: 48px; }
+    main > section.section.g2 .s2 .frame { min-height: clamp(280px, 40svh, 440px); }
+  }
+  @media (min-width: 1280px) {
+    main > section.section.g2 > .wrap { grid-template-rows: auto auto 0 auto; row-gap: 0; }
+    main > section.section.g2 .s2 > .s2__screen { margin-top: 48px; }
+  }
 </style>
 </head>
 <body>
@@ -239,8 +252,8 @@
           <p>You tell me what's slowing your team down, and I'll give you a rough price.</p>
         </div>
         <div class="grid lists">
-          <div class="span-6 list card card--open"><p class="detail__head">What happens</p><ul class="ticks"><li>You tell me about the work that eats your team's week.</li><li>I ask how it gets done today, who does it and what software you use.</li><li>I tell you whether AI can help. If it can't, I'll say so.</li></ul></div>
-          <div class="span-6 list card card--open"><p class="detail__head">What you get</p><ul class="ticks"><li>A straight answer on whether AI is worth trying for your problem.</li><li>A rough price for the work, if it's worth doing.</li></ul></div>
+          <div class="span-6 list card card--open"><p class="detail__head">What happens</p><ul class="ticks"><li>You tell me where your team's time goes.</li><li>I ask how it gets done today, who does it and what software you use.</li><li>I tell you whether AI can help. If it can't, I'll say so.</li></ul></div>
+          <div class="span-6 list card card--open"><p class="detail__head">What you get</p><ul class="ticks"><li>A clear answer on whether AI is worth trying for your problem.</li><li>A rough price for the work, if it's worth doing.</li></ul></div>
         </div>
       </div>
       <div class="group s2 s2--side">
@@ -271,7 +284,7 @@
         </div>
       </div>
       <div class="group s2 s2--band">
-        <div class="list need card card--open"><p class="detail__head">What I'll need from you</p><ul class="ticks"><li>An hour of your time, and half an hour from each person whose work I look at.</li><li>A few real examples of the work, with anything sensitive taken out.</li><li>For a free audit: your feedback, and the OK to use it as an example without your name.</li></ul></div>
+        <div class="list need card card--open"><p class="detail__head">What I'll need from you</p><ul class="ticks"><li>An hour of your time, and half an hour from each person whose work I look at.</li><li>A few real examples of the work, with anything sensitive taken out.</li><li>Your information stays private, and it doesn't go into any AI tool without your written agreement.</li><li>For a free audit: your feedback, and permission to use the audit as an example without your name. I'll show you anything before it's used.</li></ul></div>
         <div class="s2__screen">
           <div class="facts">
             <div class="fact"><p class="detail__head">How long it takes</p><p class="fact__value">About two weeks</p><p class="fact__note">From our first session to your written plan.</p></div>
@@ -302,7 +315,7 @@
         </div>
         <div class="grid lists">
           <div class="span-6 list card card--open"><p class="detail__head">What happens</p><ul class="ticks"><li>We start from your plan, with the price and timeline agreed first.</li><li>I set everything up in accounts your company owns.</li><li>I test it on your real work before anyone relies on it.</li><li>I train your team on their own tasks. Everything follows the <a class="link--inline" href="index.html#guardrails">guardrails</a>.</li></ul></div>
-          <div class="span-6 list card card--open"><p class="detail__head">What you get</p><ul class="ticks"><li>Starter kit: plain rules for what can go into AI tools, three workflows in software you already pay for, and a short training.</li><li>Builds: small tools for busywork, like turning call notes into a quote, tested on your real work.</li><li>Either way, notes your team can follow.</li></ul></div>
+          <div class="span-6 list card card--open"><p class="detail__head">What you get</p><ul class="ticks"><li>Starter kit: Plain rules for what goes into AI tools, your first workflow written up with you, and a ready-to-run session for training your team.</li><li>Builds: small tools for busywork, like turning call notes into a quote, tested on your real work.</li><li>Either way, notes your team can follow.</li></ul></div>
         </div>
       </div>
       <div class="group s2 s2--band">
@@ -366,12 +379,12 @@
         </div>
         <div class="span-2 start-5 footer__col"><h3>Services</h3><ul><li><a href="index.html#what">What I do</a></li><li><a href="work.html">Work samples</a></li><li><a href="index.html#guardrails">Guardrails</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="#discuss">Discuss</a></li><li><a href="#audit">Audit</a></li><li><a href="#build">Build and train</a></li><li><a href="#measure">Measure</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="index.html#who">Connor Kinsella</a></li><li><a href="index.html#how">Process overview</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="index.html#who">Connor Kinsella</a></li><li><a href="how-it-works.html">How it works</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:hello@glassleafai.com?subject=Glassleaf%20AI">hello@glassleafai.com</a></li><li>St. Louis, Missouri</li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Glassleaf AI LLC</span>
-        <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
+        <a class="credits" href="credits.html">Site credits</a>
       </div>
     </div>
   </div>

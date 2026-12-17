@@ -125,7 +125,6 @@
   const presets = document.querySelectorAll("[data-preset]");
 
   function show() {
-    const t0 = performance.now();
     const q = read(notes.value);
     status.textContent = "Not sent";
     if (!q.items.length) {
@@ -149,7 +148,7 @@
       ? '<div class="qt__check"><strong>Check these before it goes out (' + q.checks.length + ")</strong><ul>" + q.checks.map((c) => "<li>" + esc(c) + "</li>").join("") + "</ul></div>"
       : '<div class="qt__ok">Nothing unclear in these notes. Still worth a read before it goes out.</div>';
     h += '<div class="qt__send"><label class="ws-check"><input type="checkbox" id="qt-read"> I\'ve read this quote and it\'s right</label>' +
-      '<button type="button" class="btn btn--secondary" id="qt-send" disabled>Approve</button><span class="qt__timer">Drafted in ' + Math.max(1, Math.round(performance.now() - t0)) + " ms</span></div>";
+      '<button type="button" class="btn btn--secondary" id="qt-send" disabled>Approve</button></div>';
     out.innerHTML = h;
     const ok = document.getElementById("qt-read"), send = document.getElementById("qt-send");
     ok.addEventListener("change", () => { send.disabled = !ok.checked; });
