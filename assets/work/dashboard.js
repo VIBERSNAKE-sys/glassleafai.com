@@ -1,4 +1,4 @@
-/* Work sample: a small weekly dashboard for a made-up dental office. Every number is invented.
+/* Work sample: a small weekly dashboard for a made-up dental office. I made up every number.
    Kept and no-show colours checked with the dataviz palette validator on white (all checks pass). */
 (function () {
   const KEPT = "#00806b", MISS = "#b98219";
