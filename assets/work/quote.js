@@ -187,7 +187,7 @@
     const offset = (header ? header.getBoundingClientRect().bottom : 70) + 12;
     const top = panel.getBoundingClientRect().top;
     if (top < offset || top >= window.innerHeight) {
-      window.scrollTo({ top: window.scrollY + top - offset, behavior: reducedMotion ? "instant" : "smooth" });
+      window.scrollTo({ top: window.scrollY + top - offset, behavior: reducedMotion ? "auto" : "smooth" });
     }
   });
   notes.value = PRESETS[0];
