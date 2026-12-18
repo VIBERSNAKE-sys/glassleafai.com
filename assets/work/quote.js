@@ -122,9 +122,13 @@
   const notes = document.getElementById("qt-notes");
   const out = document.getElementById("qt-out");
   const status = document.getElementById("qt-status");
+  const panel = out.closest(".qt__out");
   const presets = document.querySelectorAll("[data-preset]");
+  let statusTimer;
 
   function show() {
+    clearTimeout(statusTimer);
+    panel.classList.remove("is-updated");
     const q = read(notes.value);
     status.textContent = "Not sent";
     if (!q.items.length) {
@@ -153,6 +157,7 @@
     const ok = document.getElementById("qt-read"), send = document.getElementById("qt-send");
     ok.addEventListener("change", () => { send.disabled = !ok.checked; });
     send.addEventListener("click", () => {
+      clearTimeout(statusTimer);
       status.textContent = "Approved";
       send.disabled = true; ok.disabled = true;
       send.textContent = "Approved";
@@ -168,7 +173,23 @@
     })
   );
   notes.addEventListener("input", () => presets.forEach((x) => x.setAttribute("aria-pressed", "false")));
-  document.getElementById("qt-go").addEventListener("click", show);
+  document.getElementById("qt-go").addEventListener("click", () => {
+    show();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    status.textContent = "Updated";
+    statusTimer = setTimeout(() => { status.textContent = "Not sent"; }, 2000);
+    if (!reducedMotion) {
+      // Flush the removed class so repeated clicks restart the feedback.
+      void panel.offsetWidth;
+      panel.classList.add("is-updated");
+    }
+    const header = document.querySelector(".nav");
+    const offset = (header ? header.getBoundingClientRect().bottom : 70) + 12;
+    const top = panel.getBoundingClientRect().top;
+    if (top < offset || top >= window.innerHeight) {
+      window.scrollTo({ top: window.scrollY + top - offset, behavior: reducedMotion ? "instant" : "smooth" });
+    }
+  });
   notes.value = PRESETS[0];
   show();
 })();

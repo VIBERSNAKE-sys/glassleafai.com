@@ -114,6 +114,12 @@ main.ws > section.ws-sec.ground-surface { padding-top: var(--s-9); background: v
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* notes to quote */
+@media (prefers-reduced-motion: no-preference) {
+  .qt__out.is-updated { animation: qt-update 700ms ease-out; }
+  @keyframes qt-update {
+    from { opacity: .65; box-shadow: 0 0 0 3px color-mix(in oklab, var(--action) 35%, transparent); }
+  }
+}
 .qt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--card-gap); align-items: start; }
 @media (max-width: 1023px) { .qt { grid-template-columns: 1fr; } }
 .qt__notes { width: 100%; box-sizing: border-box; min-height: 230px; resize: vertical; padding: var(--s-4); border-radius: var(--r-md); border: 1px solid var(--line-strong);
