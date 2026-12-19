@@ -1,0 +1,5 @@
+# Every crawler, search and AI, may read the whole site.
+User-agent: *
+Allow: /
+
+Sitemap: https://glassleafai.com/sitemap.xml

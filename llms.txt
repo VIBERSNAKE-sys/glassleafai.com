@@ -1,0 +1,22 @@
+# Glassleaf AI
+
+> A one-person AI consulting business in St. Louis, Missouri, run by Connor Kinsella. I help small businesses and startups use AI safely: written rules for what goes into AI tools, training for staff, and small tools that save real hours.
+
+## What I do
+- Free intro call: a half-hour call by phone or video, or coffee in St. Louis.
+- AI audit: I look at how a team works, find the few places AI would save real hours, and write a short plan of what to try first and what to leave alone. The first five audits are free.
+- AI starter kit: plain written rules for what staff can put into AI tools, a list of approved tools, a one-page plan for the first hour if something goes wrong, a first workflow in software the team already pays for, and a session to train the team.
+- Small AI builds: small tools for busywork, like turning call notes into a quote, set up in accounts the client's company owns.
+- One-month check-in: whether it's saving time, who's using it and what it costs to run. Included with every starter kit and build.
+
+## Where I work
+The St. Louis area: St. Louis city, St. Louis County, St. Charles County, Jefferson County and Franklin County in Missouri, and Madison County and St. Clair County in Illinois. I also work with teams anywhere by video.
+
+## Contact
+- Email: hello@glassleafai.com
+- Website: https://glassleafai.com
+
+## Key pages
+- Home: https://glassleafai.com/
+- How it works, step by step: https://glassleafai.com/how-it-works.html
+- Work samples (made-up businesses, labeled as such): https://glassleafai.com/work.html
