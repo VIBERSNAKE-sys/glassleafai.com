@@ -195,6 +195,8 @@ p { text-wrap: pretty; }
 .t-stat  { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-stat);
            line-height: 1; letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
 .muted { color: var(--muted); }
+.audit-fallback { margin-top: var(--s-3); }
+.audit-fallback a { overflow-wrap: anywhere; }
 .mono  { font-family: var(--font-mono); }
 .measure { max-width: 62ch; }
 :focus-visible { outline: 2px solid var(--action); outline-offset: 2px; border-radius: 2px; }
@@ -254,24 +256,19 @@ main > :is(section, .section).g2 > :is(.wrap, .container) > :is(.group, .fill) {
   :where(main > :is(section, .section):not(.hero, .section--hero), footer.closing) { display: flex; flex-direction: column; }
   main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
 }
-/* a phone: lvh (the screen with its bars hidden) for every section but the hero; --hm when stacking
-   makes the content taller than the desktop count */
+/* On phones, non-hero sections grow with their content and keep their normal padding. */
 @media (max-width: 639px) {
-  /* at least its screens, never less: content a screen cannot hold makes the section taller (the rhythm
-     check then asks for --hm: 2 or less content); a fixed height would lay its last rows over the next
-     section, the fault the phone shots showed most (a list under the closing heading and its button) */
   main > :is(section, .section):not(.hero, .section--hero), footer.closing {
-    height: auto; min-height: calc(var(--hm, var(--h, 1)) * 100vh); min-height: calc(var(--hm, var(--h, 1)) * 100lvh);
+    height: auto; min-height: 0;
   }
-  /* one grid row at least the screens tall that grows with the .wrap's content: the .wrap is stretched to
-     it, so its .fill and its two groups still share a definite height */
+  /* Keep the existing grid while allowing its content to set the height. */
   /* (at no weight, as on the tablet: a page's own section.desk-only { display: none } still hides it) */
   :where(main > :is(section, .section):not(.hero, .section--hero):has(> :is(.wrap, .container)), footer.closing) {
     display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; grid-auto-rows: auto;
   }
   main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { height: auto; }
   main > :is(section, .section).g2m, footer.closing.g2m { --hm: 2; }
-  main > :is(section, .section).g2m > :is(.wrap, .container), footer.closing.g2m > .wrap { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+  main > :is(section, .section).g2m > :is(.wrap, .container), footer.closing.g2m > .wrap { display: grid; grid-template-rows: auto auto; row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
   /* stacked in one, the two groups keep the open cards' 32px, so the first group's last panel never meets
      the next card's title */
   main > :is(section, .section).g2:not(.g2m) > :is(.wrap, .container) { display: flex; row-gap: var(--s-6); }
@@ -477,7 +474,8 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
   /* full width, the second action is a text link at the button's height under the filled one (an
      outline across the whole screen reads as a rule, a pale fill as a switched-off button) */
   .btn-row > .btn--secondary { background: none; border-color: transparent; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
-  .section-head--split > .btn { width: 100%; }
+  .section-head--split > .btn, .closing__action > .btn { width: 100%; }
+  .section-head--split > .closing__action { max-width: none; width: 100%; justify-items: stretch; }
 }
 .link { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: 500; color: var(--ink);
         text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px;
@@ -1009,6 +1007,8 @@ footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
 .closing__cta { min-height: 0; display: flex; flex-direction: column; gap: var(--s-6); }
 .closing__cta > .section-head--split, .closing__cta > .section-head { margin-bottom: 0; }
 .closing__cta h2 { max-width: 20ch; }
+@media (min-width: 640px) { .section-head--split > .closing__action { max-width: 36ch; justify-items: start; } }
+.closing__action .audit-fallback { margin-top: 0; }
 .closing__cta > .close__media { flex: 1 1 0; min-height: clamp(120px, 18svh, 160px); position: relative; overflow: clip; border-radius: var(--r-lg); background: var(--surface); }
 .close__media > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pos, 50% 50%); }
 .closing__cta.close--type > .btn--xl { align-self: stretch; }
@@ -1025,7 +1025,7 @@ footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
    leave) and the links the next; a close in type stays one screen with its links */
 @media (max-width: 639px) {
   footer.closing:has(> .wrap > .closing__cta > .close__media) { --hm: 2; }
-  footer.closing:has(> .wrap > .closing__cta > .close__media) > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+  footer.closing:has(> .wrap > .closing__cta > .close__media) > .wrap { grid-template-rows: auto auto; row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
   footer.closing:has(> .wrap > .closing__cta > .close__media) .closing__links { align-self: start; }
 }
 @media (max-width: 639px) {
