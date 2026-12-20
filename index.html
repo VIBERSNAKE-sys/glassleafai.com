@@ -86,6 +86,7 @@
 
   /* a small landscape screen: the headline takes three lines, not four, so the hero box clears the nav */
   @media (min-width: 1024px) and (max-width: 1199px) { #hero-h { font-size: 56px; } }
+  @media (min-width: 1024px) { .hero--photo > .hero__bg { top: var(--nav); bottom: auto; height: calc(100% - var(--nav)); } }
 
   /* picture-develops: the section's one photograph on the split's right column */
   .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(560px, var(--ly-fit, 560px)); }
@@ -147,11 +148,9 @@
     #how .develop { aspect-ratio: auto; height: 440px; }
   }
 
-  /* who: the city photograph across the wrap */
-  #who .frame { height: 500px; }
-  @media (max-height: 820px) { #who .frame { height: 420px; } }
-  @media (max-width: 1023px) { #who .frame { height: 440px; } }
-  @media (max-width: 639px) { #who .frame { height: 220px; } }
+  /* who: Connor's square portrait beside his introduction */
+  #who .frame { width: min(100%, 480px); aspect-ratio: 1; align-self: start; }
+  @media (max-width: 1023px) { #who .frame { max-width: 320px; } #who .grid { row-gap: var(--s-6); } }
 </style>
 <script type="application/ld+json">
 {
@@ -241,10 +240,9 @@
 </header>
 
 <main id="top">
-  <!-- HERO: photo, the words in a solid box on the right. Stand-in: the Jewel Box, a glass conservatory in
-       Forest Park, St. Louis (Wikimedia Commons). Replace with a photograph of Glassleaf's own work when there is one. -->
+  <!-- HERO: the Gateway Arch from below, with the words in a solid box on the right -->
   <section class="hero hero--photo" data-enter data-calm="right" aria-labelledby="hero-h">
-    <img class="hero__bg" src="assets/img/photo-f27354696-1920.webp" srcset="assets/img/photo-f27354696-960.webp 960w, assets/img/photo-f27354696-1280.webp 1280w, assets/img/photo-f27354696-1920.webp 1920w" sizes="100vw" width="1920" height="1440" alt="The Jewel Box, a tall glass conservatory with green steel frames, in Forest Park, St. Louis, on a clear morning" style="--ly-pos: 30% 40%; --ly-pos-phone: 32% 45%" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="stand-in">
+    <img class="hero__bg" src="assets/img/photo-arch-1920.webp" srcset="assets/img/photo-arch-960.webp 960w, assets/img/photo-arch-1280.webp 1280w, assets/img/photo-arch-1920.webp 1920w" sizes="100vw" width="1920" height="1392" alt="The stainless steel curve of the Gateway Arch in St. Louis, seen from below against a deep blue sky" style="--ly-pos: 25% 0%; --ly-pos-phone: 35% 30%" fetchpriority="high" decoding="async">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h">AI consulting for small teams</h1>
@@ -255,7 +253,7 @@
     </div></div>
   </section>
 
-  <!-- SERVICES: services-list, the three services beside one photograph of desk work -->
+  <!-- SERVICES: services-list, the three services beside a blank notebook on a white worktable -->
   <section class="section" id="what" style="--hm: 2" aria-labelledby="what-h">
     <div class="wrap">
       <div class="grid grid--top">
@@ -271,7 +269,7 @@
           </ul>
         </div>
         <div class="frame frame--photo span-6 start-7">
-          <img class="frame__img" src="assets/img/photo-f61681597-1280.webp" srcset="assets/img/photo-f61681597-960.webp 960w, assets/img/photo-f61681597-1280.webp 1280w" sizes="(max-width: 639px) 300vw, (max-width: 1023px) 100vw, 960px" width="1280" height="853" alt="A laptop, an open notebook with a pencil and a green paper clip, and a white mug on a bright desk" style="object-position: 58% 50%" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in">
+          <img class="frame__img" src="assets/img/photo-worktable-1280.webp" srcset="assets/img/photo-worktable-640.webp 640w, assets/img/photo-worktable-960.webp 960w, assets/img/photo-worktable-1280.webp 1280w" sizes="(max-width: 639px) 300vw, (max-width: 1023px) 100vw, 960px" width="1280" height="854" alt="An open blank notebook on a white table, with a pencil, glasses, a phone and the corner of a laptop" style="object-position: 60% 60%" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -298,7 +296,7 @@
     </div>
   </section>
 
-  <!-- PROCESS: the four steps beside the free call's photograph, which develops once (picture-develops) -->
+  <!-- PROCESS: the four steps beside two yellow chairs, which develop into color once (picture-develops) -->
   <section class="section" id="how" style="--hm: 2" aria-labelledby="how-h">
     <div class="wrap">
       <div class="grid grid--top">
@@ -314,24 +312,25 @@
             <li><a class="rows__link" href="how-it-works.html#measure"><span class="rows__name">Measure</span><p>We look at the numbers: whether it's saving time, and who's using it.</p><span class="rows__value">After a month</span></a></li>
           </ol>
         </div>
-        <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="assets/img/photo-f187311898-1280.webp" srcset="assets/img/photo-f187311898-960.webp 960w, assets/img/photo-f187311898-1280.webp 1280w" sizes="(max-width: 639px) 200vw, (max-width: 1023px) 100vw, 840px" alt="A cup of coffee on a saucer set down on a wooden cafe table" width="1280" height="853" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+        <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="assets/img/photo-two-chairs-1280.webp" srcset="assets/img/photo-two-chairs-640.webp 640w, assets/img/photo-two-chairs-960.webp 960w, assets/img/photo-two-chairs-1280.webp 1280w" sizes="(max-width: 639px) 200vw, (max-width: 1023px) 100vw, 840px" alt="Two yellow chairs and a small round table in front of a bright window" width="1280" height="854" loading="lazy" decoding="async" style="object-position: 50% 70%"></figure>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT: the city across the wrap, then Connor's two paragraphs. Stand-in: the Gateway Arch over the
-       riverfront (Wikimedia Commons). A portrait of Connor belongs here when there is one. -->
+  <!-- ABOUT: Connor's portrait beside his introduction and two paragraphs -->
   <section class="section" id="who" aria-labelledby="who-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="who-h">About Connor Kinsella</h2>
-      </div>
-      <div class="frame frame--photo">
-        <img class="frame__img" src="assets/img/photo-f639544-1280.webp" srcset="assets/img/photo-f639544-960.webp 960w, assets/img/photo-f639544-1280.webp 1280w" sizes="(max-width: 1279px) 100vw, 1280px" width="1280" height="992" alt="The Gateway Arch over the St. Louis riverfront and downtown towers under a clear blue sky" style="object-position: 50% 30%" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in">
-      </div>
-      <div class="grid" style="margin-top: var(--s-6)">
-        <p class="span-6">I'm Connor Kinsella. I spent six years at the International Monetary Fund, then a year as a regional advisor on a U.S. Justice Department program. Both roles required careful handling of sensitive information, and I bring the same discipline to every client.</p>
-        <p class="span-6">Today I build practical AI tools and help small teams use them safely. I'm based in St. Louis and work with teams anywhere. Around St. Louis, I work in the city and St. Louis, St. Charles, Jefferson and Franklin counties in Missouri, plus Madison and St. Clair counties in Illinois.</p>
+      <div class="grid">
+        <div class="frame frame--photo span-5">
+          <img class="frame__img" src="assets/img/photo-connor-800.webp" srcset="assets/img/photo-connor-480.webp 480w, assets/img/photo-connor-800.webp 800w" sizes="(max-width: 1023px) 320px, 480px" width="800" height="800" alt="Connor Kinsella, smiling, in a light blue shirt" style="object-fit: contain" loading="lazy" decoding="async">
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <div class="section-head">
+            <h2 id="who-h">About Connor Kinsella</h2>
+          </div>
+          <p>I'm Connor Kinsella. I spent six years at the International Monetary Fund, then a year as a regional advisor on a U.S. Justice Department program. Both roles required careful handling of sensitive information, and I bring the same discipline to every client.</p>
+          <p>Today I build practical AI tools and help small teams use them safely. I'm based in St. Louis and work with teams anywhere. Around St. Louis, I work in the city and St. Louis, St. Charles, Jefferson and Franklin counties in Missouri, plus Madison and St. Clair counties in Illinois.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -345,7 +344,7 @@
         <div class="closing__action"><a class="btn btn--primary" href="mailto:hello@glassleafai.com?subject=Free%20AI%20audit">Ask about a free audit<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <p class="t-small muted audit-fallback">If the button doesn't open your email, write to <a href="mailto:hello@glassleafai.com?subject=Free%20AI%20audit">hello@glassleafai.com</a>. I reply within two business days.</p></div>
       </div>
-      <div class="close__media"><img src="assets/img/photo-f4876097-1280.webp" srcset="assets/img/photo-f4876097-1280.webp 1280w" sizes="1280px" width="1280" height="854" alt="Two people crossing a footbridge over a lake in an autumn park" style="object-position: 50% 45%" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></div>
+      <div class="close__media"><img src="assets/img/photo-downtown-1280.webp" srcset="assets/img/photo-downtown-1280.webp 1280w" sizes="1280px" width="1280" height="853" alt="Downtown St. Louis seen from the top of the Gateway Arch, with the Old Courthouse dome in the center" style="object-position: 50% 62%" loading="lazy" decoding="async"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
