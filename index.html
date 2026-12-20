@@ -149,7 +149,13 @@
 
   /* who: Connor's square portrait beside his introduction */
   #who .frame { width: min(100%, 480px); aspect-ratio: 1; align-self: start; }
-  @media (max-width: 1023px) { #who .frame { max-width: 320px; } #who .grid { row-gap: var(--s-6); } }
+  @media (max-width: 1023px) {
+    #who .frame { max-width: 320px; }
+    #who .grid { row-gap: var(--s-6); }
+    #who .stack-4 { display: contents; }
+    #who .stack-4 > * { grid-column: 1 / -1; margin: 0; }
+    #who .section-head { order: -1; }
+  }
 </style>
 <script type="application/ld+json">
 {
