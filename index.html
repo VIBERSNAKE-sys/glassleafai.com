@@ -86,7 +86,6 @@
 
   /* a small landscape screen: the headline takes three lines, not four, so the hero box clears the nav */
   @media (min-width: 1024px) and (max-width: 1199px) { #hero-h { font-size: 56px; } }
-  @media (min-width: 1024px) { .hero--photo > .hero__bg { top: var(--nav); bottom: auto; height: calc(100% - var(--nav)); } }
 
   /* picture-develops: the section's one photograph on the split's right column */
   .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(560px, var(--ly-fit, 560px)); }
@@ -240,9 +239,10 @@
 </header>
 
 <main id="top">
-  <!-- HERO: the Gateway Arch from below, with the words in a solid box on the right -->
+  <!-- HERO: photo, the words in a solid box on the right. Stand-in: the Jewel Box, a glass conservatory in
+       Forest Park, St. Louis (Wikimedia Commons). Replace with a photograph of Glassleaf's own work when there is one. -->
   <section class="hero hero--photo" data-enter data-calm="right" aria-labelledby="hero-h">
-    <img class="hero__bg" src="assets/img/photo-arch-1920.webp" srcset="assets/img/photo-arch-960.webp 960w, assets/img/photo-arch-1280.webp 1280w, assets/img/photo-arch-1920.webp 1920w" sizes="100vw" width="1920" height="1392" alt="The stainless steel curve of the Gateway Arch in St. Louis, seen from below against a deep blue sky" style="--ly-pos: 25% 0%; --ly-pos-phone: 35% 30%" fetchpriority="high" decoding="async">
+    <img class="hero__bg" src="assets/img/photo-f27354696-1920.webp" srcset="assets/img/photo-f27354696-960.webp 960w, assets/img/photo-f27354696-1280.webp 1280w, assets/img/photo-f27354696-1920.webp 1920w" sizes="100vw" width="1920" height="1440" alt="The Jewel Box, a tall glass conservatory with green steel frames, in Forest Park, St. Louis, on a clear morning" style="--ly-pos: 30% 40%; --ly-pos-phone: 32% 45%" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="stand-in">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h">AI consulting for small teams</h1>
@@ -253,7 +253,7 @@
     </div></div>
   </section>
 
-  <!-- SERVICES: services-list, the three services beside a blank notebook on a white worktable -->
+  <!-- SERVICES: services-list, the three services beside one photograph of desk work -->
   <section class="section" id="what" style="--hm: 2" aria-labelledby="what-h">
     <div class="wrap">
       <div class="grid grid--top">
@@ -269,7 +269,7 @@
           </ul>
         </div>
         <div class="frame frame--photo span-6 start-7">
-          <img class="frame__img" src="assets/img/photo-worktable-1280.webp" srcset="assets/img/photo-worktable-640.webp 640w, assets/img/photo-worktable-960.webp 960w, assets/img/photo-worktable-1280.webp 1280w" sizes="(max-width: 639px) 300vw, (max-width: 1023px) 100vw, 960px" width="1280" height="854" alt="An open blank notebook on a white table, with a pencil, glasses, a phone and the corner of a laptop" style="object-position: 60% 60%" loading="lazy" decoding="async">
+          <img class="frame__img" src="assets/img/photo-f61681597-1280.webp" srcset="assets/img/photo-f61681597-960.webp 960w, assets/img/photo-f61681597-1280.webp 1280w" sizes="(max-width: 639px) 300vw, (max-width: 1023px) 100vw, 960px" width="1280" height="853" alt="A laptop, an open notebook with a pencil and a green paper clip, and a white mug on a bright desk" style="object-position: 58% 50%" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in">
         </div>
       </div>
     </div>
@@ -296,7 +296,7 @@
     </div>
   </section>
 
-  <!-- PROCESS: the four steps beside two yellow chairs, which develop into color once (picture-develops) -->
+  <!-- PROCESS: the four steps beside the free call's photograph, which develops once (picture-develops) -->
   <section class="section" id="how" style="--hm: 2" aria-labelledby="how-h">
     <div class="wrap">
       <div class="grid grid--top">
@@ -312,7 +312,7 @@
             <li><a class="rows__link" href="how-it-works.html#measure"><span class="rows__name">Measure</span><p>We look at the numbers: whether it's saving time, and who's using it.</p><span class="rows__value">After a month</span></a></li>
           </ol>
         </div>
-        <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="assets/img/photo-two-chairs-1280.webp" srcset="assets/img/photo-two-chairs-640.webp 640w, assets/img/photo-two-chairs-960.webp 960w, assets/img/photo-two-chairs-1280.webp 1280w" sizes="(max-width: 639px) 200vw, (max-width: 1023px) 100vw, 840px" alt="Two yellow chairs and a small round table in front of a bright window" width="1280" height="854" loading="lazy" decoding="async" style="object-position: 50% 70%"></figure>
+        <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="assets/img/photo-f187311898-1280.webp" srcset="assets/img/photo-f187311898-960.webp 960w, assets/img/photo-f187311898-1280.webp 1280w" sizes="(max-width: 639px) 200vw, (max-width: 1023px) 100vw, 840px" alt="A cup of coffee on a saucer set down on a wooden cafe table" width="1280" height="853" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
       </div>
     </div>
   </section>
