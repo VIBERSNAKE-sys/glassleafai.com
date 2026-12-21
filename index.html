@@ -246,9 +246,12 @@
 
 <main id="top">
   <!-- HERO: photo, the words in a solid box on the right. Stand-in: the Jewel Box, a glass conservatory in
-       Forest Park, St. Louis (Wikimedia Commons). Replace with a photograph of Glassleaf's own work when there is one. -->
+       Forest Park, St. Louis (Flickr, CC0). Replace with a photograph of Glassleaf's own work when there is one. -->
   <section class="hero hero--photo" data-enter data-calm="right" aria-labelledby="hero-h">
-    <img class="hero__bg" src="assets/img/photo-f27354696-1920.webp" srcset="assets/img/photo-f27354696-960.webp 960w, assets/img/photo-f27354696-1280.webp 1280w, assets/img/photo-f27354696-1920.webp 1920w" sizes="100vw" width="1920" height="1440" alt="The Jewel Box, a tall glass conservatory with green steel frames, in Forest Park, St. Louis, on a clear morning" style="--ly-pos: 30% 40%; --ly-pos-phone: 32% 45%" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="stand-in">
+    <picture class="hero__bg" style="--ly-pos: 30% 40%; --ly-pos-phone: 50% 50%">
+      <source media="(max-width: 639px)" srcset="assets/img/photo-jewelbox-phone-960.webp" width="960" height="960">
+      <img src="assets/img/photo-jewelbox-1920.webp" srcset="assets/img/photo-jewelbox-960.webp 960w, assets/img/photo-jewelbox-1280.webp 1280w, assets/img/photo-jewelbox-1920.webp 1920w" sizes="100vw" width="1920" height="1440" alt="The Jewel Box, a tall glass conservatory, seen across its reflecting pool in Forest Park, St. Louis, on a summer day" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="stand-in">
+    </picture>
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h">AI consulting for small teams</h1>
