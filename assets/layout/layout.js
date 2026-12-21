@@ -1,4 +1,5 @@
 /*
+  Based on taste-skill. Copyright (c) 2026 Leonxlnx. MIT License: see assets/LICENSE-taste-skill.txt
   taste-skill layout.js - the small moments of the layout v4 heroes (references/layout-v4.md, section 3).
   Load it once, after system.js:  <script type="module" src="assets/layout/layout.js"></script>
   Every loop runs through ui.loop (it rests off screen, carries the kit's pause button and restarts

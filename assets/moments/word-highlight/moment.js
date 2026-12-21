@@ -1,4 +1,5 @@
 /*
+  Based on taste-skill. Copyright (c) 2026 Leonxlnx. MIT License: see assets/LICENSE-taste-skill.txt
   word-highlight - one statement's words turn from grey to ink, word by word, as the statement crosses
   the middle of the screen. Scrubbed to the scrollbar (it runs back when the visitor scrolls up); a
   <strong> word turns to the accent instead of the ink. For the one statement a page stands on, 12 to

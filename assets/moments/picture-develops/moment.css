@@ -1,4 +1,5 @@
 /* picture-develops: the frame holds the photograph (cover) and, while developing, one canvas of the
+  Based on taste-skill. Copyright (c) 2026 Leonxlnx. MIT License: see assets/LICENSE-taste-skill.txt
    halftone print over it. The photograph settles from a slight zoom when the print clears. The frame
    rules also hold without script (no .mo-pd yet): the photograph fills the frame the page sized. */
 :is(.mo-pd, [data-moment="picture-develops"]) { position: relative; overflow: hidden; isolation: isolate; }

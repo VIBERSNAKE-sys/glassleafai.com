@@ -1,4 +1,5 @@
 /*
+  Based on taste-skill. Copyright (c) 2026 Leonxlnx. MIT License: see assets/LICENSE-taste-skill.txt
   taste-skill diagrams/mount.js - draws every [data-diagram] on the page. One line in the page:
     <link rel="stylesheet" href="assets/diagrams/diagram.css">
     <script type="module" src="assets/diagrams/mount.js"></script>

@@ -1,4 +1,5 @@
 /*
+  Based on taste-skill. Copyright (c) 2026 Leonxlnx. MIT License: see assets/LICENSE-taste-skill.txt
   ui.js - the taste-skill UI fragment kit. One ES module, no dependencies.
 
   A fragment is a folder next to this file: <name>/fragment.html, fragment.css, meta.json and,

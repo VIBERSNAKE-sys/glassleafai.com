@@ -1,4 +1,5 @@
 /*
+  Based on taste-skill. Copyright (c) 2026 Leonxlnx. MIT License: see assets/LICENSE-taste-skill.txt
   picture-develops - a photograph develops once as its frame comes on screen, in one of two looks.
 
   look "film" (the default on a place, product or service page, <meta name="site-kind" content="other">

@@ -1,4 +1,5 @@
 /*
+  Based on taste-skill. Copyright (c) 2026 Leonxlnx. MIT License: see assets/LICENSE-taste-skill.txt
   moments.js - the loader for the page's one or two creative moments (taste-skill, references/moments.md).
 
     <section data-moment="pinned-chapters" data-moment-opts='{"hold": 2.4}'>…</section>

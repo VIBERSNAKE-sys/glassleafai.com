@@ -1,4 +1,5 @@
 /*
+  Based on taste-skill. Copyright (c) 2026 Leonxlnx. MIT License: see assets/LICENSE-taste-skill.txt
   moments/lib.js - the few helpers every moment shares (taste-skill). One ES module, no dependencies.
 
   reduced()            true under prefers-reduced-motion: a moment then shows its finished state only
