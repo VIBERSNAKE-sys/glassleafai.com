@@ -236,3 +236,5 @@ html .ws-cta .btn--secondary:is(:hover, :focus-visible) { background: var(--p-in
   .seg button { min-height: 44px; }
 }
 @media (max-width: 639px) { .qt__notes { min-height: 310px; } }   /* the sample notes wrap to more lines at 16px */
+@media (max-width: 389px) { .qt__notes { min-height: 360px; } }
+@media (max-width: 359px) { .qt__notes { min-height: 416px; } }

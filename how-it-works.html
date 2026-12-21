@@ -103,6 +103,11 @@
   @media (min-width: 640px) {
     .ai-use { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column: 1 / -1; grid-row: 3; }
     .ai-use > .detail__head { grid-column: 1 / -1; }
+    /* the paragraphs read down the left column, then down the right */
+    .ai-use > p { grid-column: 1; grid-row: 2; }
+    .ai-use > p:nth-of-type(2) { grid-row: 3; }
+    .ai-use > p:nth-of-type(3) { grid-column: 2; }
+    .ai-use > p:nth-of-type(4) { grid-column: 2; grid-row: 3; }
   }
   .s2--band .frame--fill .frame__img { object-position: 50% 50%; }
   /* a column that starts beside a photograph starts on its top line: the first line trimmed to the capitals */
