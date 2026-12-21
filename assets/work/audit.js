@@ -4,7 +4,7 @@
   'use strict';
   const audit = {
     officePeople: 11, homes: 400, requestWeeks: 6, requests: 212, viaPortal: 151,
-    workOrderIn2Days: 176, slow: 36, waitingOnOwner: 29, businessDays: 2,
+    workOrderIn2Days: 176, slow: 36, waitingOnOwner: 29, businessDays: 2, repairCallHours: 9,
     inboxWeeks: 2, inbox: 184, fourQuestions: 138, questionKinds: 4, leasingDeskHours: 20,
     statementHours: 15, copyingHours: 11, invoiceMonths: 3, invoices: 260,
     onTime: 213, invoiceDays: 10, lateVendors: 3,
@@ -40,6 +40,9 @@
   });
   assert(percent(audit.viaPortal, audit.requests) === 71 && percent(audit.workOrderIn2Days, audit.requests) === 83 && percent(audit.waitingOnOwner, audit.requests) === 14 && percent(audit.fourQuestions, audit.inbox) === 75 && percent(audit.onTime, audit.invoices) === 82, 'rounded percentages');
   assert(audit.fixes.length === 3, 'three ranked fixes');
+  const hoursNow = [audit.repairCallHours, audit.copyingHours, audit.leasingDeskHours];
+  const hoursLeft = audit.fixes.map((fix, index) => hoursNow[index] - fix.hours);
+  assert(hoursLeft.every(hours => hours > 0), 'each fix leaves some hours');
   audit.fixes.forEach((fix, index) => {
     assert(fix.rank === index + 1 && fix.hours > 0 && fix.setupDays > 0, 'rank and positive estimates');
     assert(fix.score === fix.hours / fix.setupDays, 'hours per setup day');
@@ -68,6 +71,7 @@
   audit.fixes.forEach(fix => {
     values['fix' + fix.rank + 'Rank'] = fix.rank;
     values['fix' + fix.rank + 'Hours'] = fix.hours;
+    values['fix' + fix.rank + 'Left'] = hoursLeft[fix.rank - 1];
     values['fix' + fix.rank + 'Days'] = fix.setupDays;
     values['fix' + fix.rank + 'Score'] = fix.score;
   });
