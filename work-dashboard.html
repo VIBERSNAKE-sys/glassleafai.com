@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Glassleaf AI: sample work, a weekly report turned into a dashboard</title>
-<meta name="description" content="A sample for a made-up dental office: a hand-typed weekly report turned into a dashboard that updates itself. I made up every number.">
+<meta name="description" content="A sample for a made-up print and sign shop: a hand-typed weekly report turned into a dashboard that updates itself. I made up every number.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Glassleaf AI: sample work, a weekly report turned into a dashboard">
-<meta property="og:description" content="A sample for a made-up dental office: a hand-typed weekly report turned into a dashboard that updates itself. I made up every number.">
+<meta property="og:description" content="A sample for a made-up print and sign shop: a hand-typed weekly report turned into a dashboard that updates itself. I made up every number.">
 <meta property="og:image" content="https://glassleafai.com/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -114,9 +114,9 @@
       <div class="ws-intro">
         <span class="ws-tag">Sample work for a made-up business</span>
         <h1 id="ws-h">A weekly report, turned into a dashboard</h1>
-        <p class="t-lead">Quillon Dental is a dental office I made up for this sample, with two dentists and a hygiene team. In this made-up example, every Monday the office manager spent about 90 minutes copying numbers into a spreadsheet. Now the same numbers update on their own, and anyone in the office can see them.</p>
+        <p class="t-lead">Halyard Print &amp; Sign is a print and sign shop I made up for this sample. It makes signs, printed pieces and vehicle wraps. In this made-up example, every Monday the shop manager spent about 90 minutes copying numbers into a spreadsheet. Now the same numbers update on their own, and anyone in the shop can see them.</p>
       </div>
-      <p class="ws-note">I made up the office, the people and every number here. The dashboard shows counts and totals only. No patient names or health details leave the scheduling software.</p>
+      <p class="ws-note">I made up the shop and every number here. The dashboard shows counts only, with no customer names or prices.</p>
     </div>
   </section>
 
@@ -124,18 +124,18 @@
     <div class="wrap">
       <div class="ws-head">
         <h2 id="before-h">Before: the Monday spreadsheet</h2>
-        <p>Typed by hand from the scheduling software, one tab per week. Nobody could see a trend without opening twelve tabs.</p>
+        <p>Typed by hand from the job software, one tab per week. Nobody could see a trend without opening twelve tabs.</p>
       </div>
       <div class="ws-panel db-before">
         <div class="ws-panel__bar"><strong>Weekly numbers 2026.xlsx</strong><span>Tab: "wk of 12-7 (2)"</span></div>
         <div class="ws-scroll" tabindex="0" role="region" aria-label="The old weekly spreadsheet">
           <table class="ws-table">
-            <thead><tr><th scope="col">Provider</th><th class="num" scope="col">Booked</th><th class="num" scope="col">No show</th><th class="num" scope="col">Revenue</th><th scope="col">Notes</th></tr></thead>
+            <thead><tr><th scope="col">Work type</th><th class="num" scope="col">Jobs in</th><th class="num" scope="col">Quotes</th><th class="num" scope="col">Finished</th><th class="num" scope="col">Late</th><th class="num" scope="col">Repeat</th><th scope="col">Notes</th></tr></thead>
             <tbody>
-              <tr><td>Dr Brooks</td><td class="num">62</td><td class="num">3</td><td class="num">$18,290</td><td>check w/ front desk</td></tr>
-              <tr><td>Moreau</td><td class="num">48</td><td class="num">2</td><td class="num">13110</td><td></td></tr>
-              <tr><td>Hygiene</td><td class="num">90</td><td class="num">4</td><td class="num">$12,470</td><td>Kara out Fri</td></tr>
-              <tr><td><strong>TOTAL</strong></td><td class="num">200</td><td class="num">9</td><td class="num bad">$30,760</td><td class="bad">total leaves out Moreau?</td></tr>
+              <tr><td>Signs</td><td class="num">15</td><td class="num">21</td><td class="num">15</td><td class="num">1</td><td class="num">8</td><td>check w/ front counter</td></tr>
+              <tr><td>print</td><td class="num">35</td><td class="num">30</td><td class="num">34</td><td class="num">2</td><td class="num">22</td><td></td></tr>
+              <tr><td>Wraps</td><td class="num">5</td><td class="num">9</td><td class="num">6</td><td class="num">1</td><td class="num">2</td><td>wrap bay shut Fri</td></tr>
+              <tr><td><strong>TOTAL</strong></td><td class="num">55</td><td class="num">60</td><td class="num bad">49</td><td class="num">4</td><td class="num">32</td><td class="bad">total leaves out wraps?</td></tr>
             </tbody>
           </table>
         </div>
@@ -147,18 +147,18 @@
     <div class="wrap">
       <div class="ws-head">
         <h2 id="after-h">After: one page that keeps itself up to date</h2>
-        <p>Pick a provider or a time range. Hover or tap a bar to see its numbers.</p>
+        <p>Pick a type of work or a time range. Hover or tap a bar to see its numbers.</p>
       </div>
       <div class="ws-panel db">
         <div class="ws-panel__bar db__filters">
-          <strong>Quillon Dental, weekly</strong>
+          <strong>Halyard Print &amp; Sign, weekly</strong>
           <div class="db__controls">
-            <label><span class="ws-label">Provider</span>
+            <label><span class="ws-label">Type of work</span>
               <select class="ws-select" id="db-who">
-                <option value="all">Everyone</option>
-                <option value="brooks">Dr. Brooks</option>
-                <option value="moreau">Dr. Moreau</option>
-                <option value="hygiene">Hygiene team</option>
+                <option value="all">All work</option>
+                <option value="signs">Signs</option>
+                <option value="print">Print</option>
+                <option value="wraps">Vehicle wraps</option>
               </select>
             </label>
             <div class="seg" role="group" aria-label="Time range">
@@ -171,12 +171,12 @@
           <div class="db__tiles" id="db-tiles"></div>
           <div class="db__charts">
             <figure class="db__chart">
-              <figcaption><span class="db__title">Appointments each week</span>
-                <span class="db__legend"><span><i style="background:#00806b"></i>Kept</span><span><i style="background:#b98219"></i>No-show</span></span></figcaption>
+              <figcaption><span class="db__title">Jobs finished each week</span>
+                <span class="db__legend"><span><i style="background:#00806b"></i>On time</span><span><i style="background:#b98219"></i>Late</span></span></figcaption>
               <div class="db__plot" id="db-weeks"></div>
             </figure>
             <figure class="db__chart">
-              <figcaption><span class="db__title">No-shows by day of the week</span></figcaption>
+              <figcaption><span class="db__title">Late jobs by the day they were due</span></figcaption>
               <div class="db__plot" id="db-days"></div>
             </figure>
           </div>
@@ -186,7 +186,7 @@
           </details>
         </div>
       </div>
-      <p class="ws-note">Billed is kept visits times an average fee for each provider, added across the selected providers and weeks.</p>
+      <p class="ws-note">A job counts as late if it was finished after its due date. Repeat customers counts the jobs that came in from customers who had ordered before.</p>
       <div class="db__tip" id="db-tip" role="status" hidden></div>
     </div>
   </section>
@@ -194,24 +194,24 @@
   <section class="ws-sec" aria-labelledby="how-h" style="padding-top: var(--s-9)">
     <div class="wrap">
       <div class="ws-head">
-        <h2 id="how-h">What changed for the office</h2>
+        <h2 id="how-h">What changed for the shop</h2>
         <p>In this made-up example:</p>
       </div>
       <div class="ws-cols">
         <div>
           <h3>What I built</h3>
           <ul class="ticks">
-            <li>A nightly export from the scheduling software they already pay for, with counts and totals only.</li>
+            <li>A nightly export from the job software they already pay for, with counts only.</li>
             <li>One dashboard page, shared with the staff accounts that need it.</li>
             <li>A short guide on what each number means and where it comes from.</li>
-            <li>A check that compares each week's totals with the scheduling software's own report. If they don't match, the page doesn't update and the office manager gets a note.</li>
+            <li>A check that compares each week's totals with the job software's own report. If they don't match, the page doesn't update and the shop manager gets a note.</li>
           </ul>
         </div>
         <div>
           <h3>What it showed them</h3>
           <ul class="ticks">
-            <li>Tuesdays had the most no-shows, which nobody had spotted in the weekly tabs.</li>
-            <li>They started reminder texts the day before each appointment in week 7, and no-shows fell by about half.</li>
+            <li>Jobs due on Fridays were late most often, which nobody had spotted in the weekly tabs.</li>
+            <li>In week 7 they started reminding customers to approve their proofs, and late jobs fell by more than half.</li>
             <li>The Monday report went from about 90 minutes of typing to none.</li>
           </ul>
         </div>
