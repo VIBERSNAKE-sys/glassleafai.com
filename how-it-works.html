@@ -97,6 +97,9 @@
   @media (min-width: 1024px) { .fact__value { font-size: var(--t-h2); line-height: 1.08; } }
   .lists { align-items: stretch; }
   .link--inline { color: var(--ink); text-decoration: underline; text-underline-offset: .18em; }
+  /* the block other pages link to: it lands clear of the sticky header */
+  .ai-use { margin-top: var(--s-5); scroll-margin-top: 104px; }
+  .ai-use p { margin-top: var(--s-2); color: var(--ink); line-height: 1.55; }
   .s2--band .frame--fill .frame__img { object-position: 50% 50%; }
   /* a column that starts beside a photograph starts on its top line: the first line trimmed to the capitals */
   .s2 .need > .detail__head:first-child, .s2 .fact:first-child > .detail__head { text-box: trim-start cap alphabetic; }
@@ -400,7 +403,7 @@
           <p>I look at the work up close and write a short plan for what to try first.</p>
         </div>
         <div class="grid lists">
-          <div class="span-6 list card card--open"><p class="detail__head">What happens</p><ul class="ticks"><li>I talk with you and the people who do the work.</li><li>I follow a few everyday tasks from start to finish.</li><li>I check what AI is already built into the software you pay for.</li><li>I check which AI tools your team already uses, on which accounts, and what kinds of information go into them.</li><li>We write down how long those tasks take today, so you can compare later.</li><li>I use AI to do this work. You choose in writing: my typed notes only, or my notes plus the files the job needs. I'll show you exactly what goes in before we start. If you can't allow at least my notes, I'm not the right fit.</li></ul></div>
+          <div class="span-6 list card card--open"><p class="detail__head">What happens</p><ul class="ticks"><li>I talk with you and the people who do the work.</li><li>I follow a few everyday tasks from start to finish.</li><li>I check what AI is already built into the software you pay for.</li><li>I check which AI tools your team already uses, on which accounts, and what kinds of information go into them.</li><li>We write down how long those tasks take today, so you can compare later.</li></ul><div class="ai-use" id="ai"><h3 class="detail__head">How I use AI</h3><p>I use AI to do this work. You choose in writing: my typed notes only, or my notes plus the files the job needs. The agreement for your job spells out exactly what goes in. If you can't allow at least my notes, I'm not the right fit.</p></div></div>
           <div class="span-6 list card card--open"><p class="detail__head">What you get</p><ul class="ticks"><li>A short plan: the few ideas worth trying, ranked by time saved and effort.</li><li>What each idea costs to set up and run, and which data can go into it.</li><li>What to leave alone, and why.</li><li>A half-hour call to walk through it and, when you want one, a fixed price for the next step.</li></ul></div>
         </div>
       </div>

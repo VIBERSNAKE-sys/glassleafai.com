@@ -44,6 +44,7 @@ main.ws > section.ws-sec.ground-surface { padding-top: var(--s-9); background: v
 .ticks { list-style: none; margin: var(--s-3) 0 0; padding: 0; }
 .ticks > li { padding-block: var(--s-3); border-bottom: 1px solid var(--line); color: var(--ink); line-height: 1.55; }
 .ticks > li:first-child { padding-top: 0; }
+.link--inline { color: var(--ink); text-decoration: underline; text-underline-offset: .18em; }
 
 /* the segmented switch (Before / After, 4 weeks / 12 weeks) */
 .ws-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-bottom: var(--s-4); }
