@@ -98,8 +98,12 @@
   .lists { align-items: stretch; }
   .link--inline { color: var(--ink); text-decoration: underline; text-underline-offset: .18em; }
   /* the block other pages link to: it lands clear of the sticky header */
-  .ai-use { margin-top: var(--s-5); scroll-margin-top: 104px; }
-  .ai-use p { margin-top: var(--s-2); color: var(--ink); line-height: 1.55; }
+  .ai-use { display: grid; gap: var(--s-3) var(--gutter); margin-top: var(--s-7); scroll-margin-top: 104px; }
+  .ai-use p { color: var(--ink); line-height: 1.55; }
+  @media (min-width: 640px) {
+    .ai-use { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column: 1 / -1; grid-row: 3; }
+    .ai-use > .detail__head { grid-column: 1 / -1; }
+  }
   .s2--band .frame--fill .frame__img { object-position: 50% 50%; }
   /* a column that starts beside a photograph starts on its top line: the first line trimmed to the capitals */
   .s2 .need > .detail__head:first-child, .s2 .fact:first-child > .detail__head { text-box: trim-start cap alphabetic; }
@@ -138,24 +142,29 @@
     main > section.section.g2 .s2--band .frame { grid-column: 1 / -1; grid-row: 2; height: auto; min-height: 0; margin-top: var(--s-7); }
   }
 
-  /* a tablet: every word of the step on the first screen, its photograph filling the whole second screen */
+  /* a tablet: the step's words, then its photograph as a band under them; each section is as tall as what it holds */
   @media (min-width: 640px) and (max-width: 1023px) {
-    main > section.section.g2 > .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); grid-template-rows: auto auto minmax(0, 1fr) auto minmax(0, 1fr) 100svh; row-gap: 0; }
+    main > section.section.g2 > .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); grid-template-rows: auto; row-gap: 0; height: auto; }
+    main > section.section.g2, main > section#plan { height: auto; min-height: 0; padding-block: 72px 56px; }
+    main > section#plan > .wrap { height: auto; }
     main > section.section.g2 > .wrap > :is(.s1, .s2), main > section.section.g2 .s2 > .s2__screen { display: contents; }
     main > section.section.g2 .section-head { grid-row: 1; grid-column: 1 / -1; }
     main > section.section.g2 .s1 > .lists { grid-row: 2; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     main > section.section.g2 .s1 > .lists > .list { grid-column: auto; }
-    main > section.section.g2 .s2 > .need { grid-row: 4; grid-column: 1; align-self: start; }
-    main > section.section.g2 .s2 .facts { grid-row: 4; grid-column: 2; align-self: start; }
+    main > section.section.g2 .s2 > .need { grid-row: 4; grid-column: 1; align-self: start; margin-top: var(--s-7); }
+    main > section.section.g2 .s2 .facts { grid-row: 4; grid-column: 2; align-self: start; margin-top: var(--s-7); }
     main > section.section.g2 .s2 .need > .detail__head:first-child, main > section.section.g2 .s2 .fact > .detail__head { text-box: none; }
-    main > section.section.g2 .s2 .frame { grid-row: 6; grid-column: 1 / -1; align-self: stretch; height: auto; min-height: 0; margin: calc(var(--padt) + var(--padb) + var(--bar)) 0 0; }
+    main > section.section.g2 .s2 .frame { grid-row: 5; grid-column: 1 / -1; height: clamp(260px, 32svh, 380px); min-height: 0; margin: var(--s-7) 0 0; }
     footer.closing .closing__cta > .close__media { min-height: 88px; }
   }
 
   /* a phone: the h2 and two lists on the first screen; what I need, the time and cost and the photograph on the
      second, the photograph taking what is left */
   @media (max-width: 639px) {
-    main > section.g2 .lists > .list + .list { margin-top: var(--s-5); }
+    main > section.section.g2, main > section.section.g2 > .wrap { height: auto; min-height: 0; }
+    main > section.section.g2 > .wrap { grid-template-rows: auto; row-gap: var(--s-6); }
+    main > section.g2 .lists { row-gap: var(--s-6); }
+    main > section.g2 .ai-use { margin-top: var(--s-6); }
     main > section.g2 .s2 > .s2__screen { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
     main > section.g2 .s2 .facts { margin-top: var(--s-5); }
     main > section.g2 .s2 .frame { flex: 1 1 0; height: auto; min-height: 120px; aspect-ratio: auto; margin-top: var(--s-5); }
@@ -175,7 +184,7 @@
     main > section.section.g2 .s2 .frame { min-height: clamp(280px, 40svh, 440px); }
   }
   @media (min-width: 1280px) {
-    main > section.section.g2 > .wrap { grid-template-rows: auto auto 0 auto; row-gap: 0; }
+    main > section.section.g2 > .wrap { grid-template-rows: auto auto auto auto; row-gap: 0; }
     main > section.section.g2 .s2 > .s2__screen { margin-top: 48px; }
   }
 
@@ -403,8 +412,15 @@
           <p>I look at the work up close and write a short plan for what to try first.</p>
         </div>
         <div class="grid lists">
-          <div class="span-6 list card card--open"><p class="detail__head">What happens</p><ul class="ticks"><li>I talk with you and the people who do the work.</li><li>I follow a few everyday tasks from start to finish.</li><li>I check what AI is already built into the software you pay for.</li><li>I check which AI tools your team already uses, on which accounts, and what kinds of information go into them.</li><li>We write down how long those tasks take today, so you can compare later.</li></ul><div class="ai-use" id="ai"><h3 class="detail__head">How I use AI</h3><p>I use AI under written rules, for set tasks: organizing my notes, analyzing the records you share, and drafting your plan and documents. I check everything it produces before you see it. You choose in writing: my typed notes only, or my notes plus the files the job needs. I'll use only a business AI account whose terms rule out training, never a personal one, and no client's information goes in before I have that account. If you choose my notes only, names and other identifying details never go in. The full details, including what comes out first and when it's deleted, come with your agreement before any audit starts. If you're in health, law or finance, I'll need to do a compliance check first. If you can't allow at least my notes, I'm not the right fit.</p></div></div>
+          <div class="span-6 list card card--open"><p class="detail__head">What happens</p><ul class="ticks"><li>I talk with you and the people who do the work.</li><li>I follow a few everyday tasks from start to finish.</li><li>I check what AI is already built into the software you pay for.</li><li>I check which AI tools your team already uses, on which accounts, and what kinds of information go into them.</li><li>We write down how long those tasks take today, so you can compare later.</li></ul></div>
           <div class="span-6 list card card--open"><p class="detail__head">What you get</p><ul class="ticks"><li>A short plan: the few ideas worth trying, ranked by time saved and effort.</li><li>What each idea costs to set up and run, and which data can go into it.</li><li>What to leave alone, and why.</li><li>A half-hour call to walk through it and, when you want one, a fixed price for the next step.</li></ul><p class="fact__note">It's a practical review, not legal or tax advice, and it isn't a full security assessment.</p></div>
+        </div>
+        <div class="ai-use" id="ai">
+          <h3 class="detail__head">How I use AI</h3>
+          <p>I use AI under written rules, for set tasks: organizing my notes, analyzing the records you share, and drafting your plan and documents. I check everything it produces before you see it.</p>
+          <p>You choose in writing: my typed notes only, or my notes plus the files the job needs. I'll use only a business AI account whose terms rule out training, never a personal one, and no client's information goes in before I have that account.</p>
+          <p>If you choose my notes only, names and other identifying details never go in. The full details, including what comes out first and when it's deleted, come with your agreement before any audit starts.</p>
+          <p>If you're in health, law or finance, I'll need to do a compliance check first. If you can't allow at least my notes, I'm not the right fit.</p>
         </div>
       </div>
       <div class="group s2 s2--band">
@@ -494,7 +510,7 @@
         <div class="closing__action"><a class="btn btn--primary" href="mailto:hello@glassleafai.com?subject=Free%20AI%20audit">Ask about a free audit<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <p class="t-small muted audit-fallback">If the button doesn't open your email, write to <a href="mailto:hello@glassleafai.com?subject=Free%20AI%20audit">hello@glassleafai.com</a>. I reply within two business days.</p></div>
       </div>
-      <div class="close__media"><img src="assets/img/photo-downtown-1280.webp" srcset="assets/img/photo-downtown-1280.webp 1280w" sizes="1280px" width="1280" height="853" alt="Downtown St. Louis seen from the top of the Gateway Arch, with the Old Courthouse dome in the center" style="object-position: 50% 62%" loading="lazy" decoding="async"></div>
+      <div class="close__media"><img src="assets/img/photo-downtown-1280.webp" srcset="assets/img/photo-downtown-640.webp 640w, assets/img/photo-downtown-960.webp 960w, assets/img/photo-downtown-1280.webp 1280w" sizes="(max-width: 639px) 70vw, 1280px" width="1280" height="853" alt="Downtown St. Louis seen from the top of the Gateway Arch, with the Old Courthouse dome in the center" style="object-position: 50% 62%" loading="lazy" decoding="async"></div>
     </div>
     <div class="closing__links">
       <div class="grid">

@@ -31,7 +31,8 @@ main.ws > section.ws-sec.ground-surface { padding-top: var(--s-9); background: v
 
 /* facts: three numbers in a row */
 .ws-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); margin-top: var(--s-7); }
-.ws-note + .ws-facts { margin-top: var(--s-3); }   /* the "In this made-up example:" note sits on the stat row it introduces */
+.ws-leadin, .ws-more { margin-top: var(--s-5); color: var(--ink); font-size: var(--t-small); line-height: 1.55; }
+.ws-leadin + .ws-facts { margin-top: var(--s-3); }   /* the "In this made-up example:" note sits on the stat row it introduces */
 .ws-fact { padding: var(--s-5); border-radius: var(--r-lg); background: var(--surface); }
 .ws-fact__value { font-family: var(--font-display); font-size: clamp(30px, 2.4vw + 12px, 44px); line-height: 1.05; color: var(--ink); letter-spacing: -.01em; }
 .ws-fact__label { margin-top: var(--s-2); font-size: var(--t-small); color: var(--muted); line-height: 1.45; }
@@ -228,3 +229,10 @@ html .ws-cta .btn--secondary:is(:hover, :focus-visible) { background: var(--p-in
   .audit-ledger td, .audit-ranking td { padding: var(--s-2) 0; border-bottom: 0; }
   .audit-ledger td::before, .audit-ranking td::before { content: attr(data-label); display: block; margin-bottom: 2px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .02em; }
 }
+
+/* phones and tablets: 16px in the fields, so an iPhone doesn't zoom in on them; the switches 44px tall for a thumb */
+@media (max-width: 1023px), (pointer: coarse) {
+  .qt__notes, .ws-select { font-size: 16px; }
+  .seg button { min-height: 44px; }
+}
+@media (max-width: 639px) { .qt__notes { min-height: 310px; } }   /* the sample notes wrap to more lines at 16px */
