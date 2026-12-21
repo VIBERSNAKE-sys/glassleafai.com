@@ -64,6 +64,9 @@
   main > :is(.hero, .section--hero):has(> :is(.wrap, .container)) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; grid-auto-rows: auto; }
   main > :is(.hero, .section--hero) > :is(.wrap, .container) { height: auto; }
 }
+  /* the stopwatch: crown and buttons on a wide frame; the dial's centre and numbers in the phone's thin strip */
+  #measure .frame--photo > .frame__img { object-position: 50% 0%; }
+  @media (max-width: 639px) { #measure .frame--photo > .frame__img { object-position: 50% 100%; } }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -473,7 +476,7 @@
             <div class="fact"><p class="detail__head">Part of every project?</p><p class="fact__value">Optional</p><p class="fact__note">A follow-up we can talk about once your tools are running.</p></div>
           </div>
           <div class="frame frame--photo">
-            <img class="frame__img" src="assets/img/photo-stopwatch-1280.webp" srcset="assets/img/photo-stopwatch-640.webp 640w, assets/img/photo-stopwatch-960.webp 960w, assets/img/photo-stopwatch-1280.webp 1280w" sizes="(max-width: 639px) 120vw, (max-width: 1023px) 1280px, 960px" width="1280" height="853" alt="A chrome mechanical stopwatch with a white dial, its crown and two side buttons at the top, on a rock in the snow" style="object-position: 50% 0%" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in">
+            <img class="frame__img" src="assets/img/photo-stopwatch-1280.webp" srcset="assets/img/photo-stopwatch-640.webp 640w, assets/img/photo-stopwatch-960.webp 960w, assets/img/photo-stopwatch-1280.webp 1280w" sizes="(max-width: 639px) 120vw, (max-width: 1023px) 1280px, 960px" width="1280" height="853" alt="A chrome mechanical stopwatch with a white dial, its crown and two side buttons at the top, on a rock in the snow" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in">
           </div>
         </div>
       </div>
