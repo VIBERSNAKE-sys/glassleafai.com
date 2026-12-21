@@ -4,7 +4,7 @@
 
 ## What I do
 - Free intro call: a half-hour call by phone or video, or coffee in St. Louis.
-- AI audit: I look at how a team works, find the few places AI would save real hours, and write a short plan of what to try first and what to leave alone. My first five audits are free, one at a time.
+- AI audit: I look at how a team works, find the few places AI would save real hours, and write a short plan of what to try first and what to leave alone. Audits are free for my first five customers.
 - AI starter kit: written AI rules for your business, a short AI guide for staff, a list of the AI tools your team uses, a one-page card for the first hour if something goes wrong, and a checklist to use before you add an AI tool.
 - Small AI builds: small tools for busywork, like turning call notes into a quote, set up in accounts the client's company owns.
 - Measuring results: an optional follow-up we can talk about, to see whether it's saving time and who's using it.
