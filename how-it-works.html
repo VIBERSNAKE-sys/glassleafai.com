@@ -64,9 +64,8 @@
   main > :is(.hero, .section--hero):has(> :is(.wrap, .container)) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; grid-auto-rows: auto; }
   main > :is(.hero, .section--hero) > :is(.wrap, .container) { height: auto; }
 }
-  /* the stopwatch: crown and buttons on a wide frame; the dial's centre and numbers in the phone's thin strip */
-  #measure .frame--photo > .frame__img { object-position: 50% 0%; }
-  @media (max-width: 639px) { #measure .frame--photo > .frame__img { object-position: 50% 100%; } }
+  /* the stopwatch: the dial's centre and numbers stay in frame, and a wide frame trims the top of the crown */
+  #measure .frame--photo > .frame__img { object-position: 50% 100%; }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
