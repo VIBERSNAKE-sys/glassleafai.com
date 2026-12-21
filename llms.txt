@@ -1,6 +1,6 @@
 # Glassleaf AI
 
-> A one-person AI consulting business in St. Louis, Missouri, run by Connor Kinsella. I help small teams use AI safely: written rules for what goes into AI tools, a list of the AI tools your team uses, and small tools that save real hours.
+> A one-person AI consulting business in St. Louis, Missouri, run by Connor Kinsella. I help small teams use AI safely: written rules for what goes into AI tools, a list of the AI tools your team uses, and small tools that save hours.
 
 ## What I do
 - Free intro call: a half-hour call by phone or video, or coffee in St. Louis.
