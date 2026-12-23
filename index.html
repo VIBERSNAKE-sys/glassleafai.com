@@ -167,15 +167,9 @@
     #how .develop { aspect-ratio: auto; height: 440px; }
   }
 
-  /* who: Connor's square portrait beside his introduction */
-  #who .frame { width: min(100%, 480px); aspect-ratio: 1; align-self: start; }
-  @media (max-width: 1023px) {
-    #who .frame { max-width: 320px; }
-    #who .grid { row-gap: var(--s-6); }
-    #who .stack-4 { display: contents; }
-    #who .stack-4 > * { grid-column: 1 / -1; margin: 0; }
-    #who .section-head { order: -1; }
-  }
+  /* who: words only, so the section is as tall as its text */
+  main > section#who, main > section#who > .wrap { height: auto; min-height: 0; }
+  @media (max-width: 1023px) { #who .grid { row-gap: var(--s-5); } }
 </style>
 <script type="application/ld+json">
 {
@@ -346,17 +340,14 @@
     </div>
   </section>
 
-  <!-- ABOUT: Connor's portrait beside his introduction and two paragraphs -->
+  <!-- ABOUT: the heading beside Connor's introduction, two paragraphs -->
   <section class="section" id="who" aria-labelledby="who-h">
     <div class="wrap">
       <div class="grid">
-        <div class="frame frame--photo span-5">
-          <img class="frame__img" src="assets/img/photo-connor-800.webp" srcset="assets/img/photo-connor-480.webp 480w, assets/img/photo-connor-800.webp 800w" sizes="(max-width: 1023px) 320px, 480px" width="800" height="800" alt="Connor Kinsella, smiling, in a light blue shirt" style="object-fit: contain" loading="lazy" decoding="async">
+        <div class="section-head span-5">
+          <h2 id="who-h">About Connor Kinsella</h2>
         </div>
         <div class="span-6 start-7 stack-4">
-          <div class="section-head">
-            <h2 id="who-h">About Connor Kinsella</h2>
-          </div>
           <p>I'm Connor Kinsella. I spent more than five years at the International Monetary Fund, then a year as a regional advisor on a U.S. Justice Department program. Both jobs meant handling sensitive information carefully. I hold a Master's in Security Studies from Georgetown University, with a concentration in Technology and Security, and I focused on AI governance and safety.</p>
           <p>Today I build practical AI tools and help small teams use them safely. I'm based in St. Louis and work with teams anywhere. Around St. Louis, I work in the City of St. Louis and in St. Louis, St. Charles, Jefferson and Franklin counties in Missouri, plus Madison and St. Clair counties in Illinois.</p>
         </div>
