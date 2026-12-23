@@ -1,22 +1,23 @@
 # Glassleaf AI
 
-> A one-person AI consulting business in St. Louis, Missouri, run by Connor Kinsella. I help small teams use AI safely: written rules for what goes into AI tools, a list of the AI tools your team uses, and small tools that save hours.
+> I help small businesses use AI safely and spend less time on busywork. Glassleaf AI is run by Connor Kinsella in St. Louis, Missouri.
 
 ## What I do
-- Free intro call: a half-hour call by phone or video, or coffee in St. Louis.
-- AI audit: I look at how a team works, find the few places AI would save hours, and write a short plan of what to try first and what to leave alone. Audits are free for my first five customers. It's a practical review, not legal or tax advice, and it isn't a full security assessment.
-- AI starter kit: written AI rules for your business, a short AI guide for staff, a list of the AI tools your team uses, a one-page card for the first hour if something goes wrong, and a checklist to use before you add an AI tool.
-- Small AI builds: small tools for busywork, like turning call notes into a quote, set up in accounts the client's company owns.
-- Measuring results: an optional follow-up after about a month, to see whether the tools are saving time and who's using them.
+- Free 15-minute consultation: tell me about your business, and I'll tell you if I think AI can help.
+- Rules for using AI safely: I'll help you set clear rules for what your team can and can't put into AI tools.
+- A plan for where AI fits: I study how your team works, then write you an AI action plan: what to hand to AI and what to leave alone. It's a practical review, not legal or tax advice, and it isn't a full security assessment.
+- Small tools that save time: I build small tools for busywork, like turning job notes into a draft quote.
+
+The consultation is free. Any work after it has a fixed price we agree in writing before I start.
 
 ## Where I work
-The St. Louis area: the City of St. Louis, St. Louis County, St. Charles County, Jefferson County and Franklin County in Missouri, and Madison County and St. Clair County in Illinois. I also work with teams anywhere by video.
+St. Louis, Missouri, and anywhere by video.
 
 ## Contact
+- Book a free 15-minute consultation: https://glassleafai.com/book.html
 - Email: hello@glassleafai.com
-- Website: https://glassleafai.com
 
 ## Key pages
 - Home: https://glassleafai.com/
-- How it works, step by step: https://glassleafai.com/how-it-works.html
-- Work samples (made-up businesses, labeled as such): https://glassleafai.com/work.html
+- How I use AI: https://glassleafai.com/how-i-use-ai.html
+- Short stories with work samples (made-up businesses, labeled as such): https://glassleafai.com/work.html

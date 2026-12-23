@@ -75,7 +75,7 @@
   function render() {
     const rows = mattresses.map(row => ({row, tags: version === 'old' ? row[2] : [comfort(row)].filter(Boolean)})).filter(item => item.tags.includes(selected) || version === 'new' && selected === 'Soft' && item.tags.includes('Plush'));
     const count = rows.filter(item => item.tags.some(opposite)).length;
-    document.getElementById('catalog-count').textContent = rows.length + ' results, ' + count + ' also tagged ' + (selected === 'Firm' ? 'Soft or Plush' : selected === 'Medium' ? 'an opposite comfort (none for Medium)' : 'Firm');
+    document.getElementById('catalog-count').textContent = rows.length + (rows.length === 1 ? ' result, ' : ' results, ') + count + ' also tagged ' + (selected === 'Firm' ? 'Soft or Plush' : selected === 'Medium' ? 'an opposite comfort (none for Medium)' : 'Firm');
     const results = document.getElementById('catalog-results'); results.replaceChildren();
     rows.forEach(item => results.appendChild(card(item.row, item.tags)));
     if (!rows.length) { const p = document.createElement('p'); p.textContent = 'No matches in this selection.'; results.appendChild(p); }

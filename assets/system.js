@@ -76,8 +76,13 @@ function nav() {
   const toggle = nav.querySelector('.nav__toggle');
   const bars = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   const cross = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  // while the sheet is open, the page under it can't be reached by Tab or a screen reader
+  const under = () => [...document.body.children].filter(el => el !== nav && !/^(SCRIPT|STYLE)$/.test(el.tagName));
   const setOpen = open => {
+    const was = nav.classList.contains('is-open');
     nav.classList.toggle('is-open', open);
+    if (was !== open) under().forEach(el => { el.inert = open; });
+    if (open && !was) nav.querySelector('.nav__links a')?.focus();
     document.body.classList.toggle('nav-locked', open);
     if (toggle) { toggle.setAttribute('aria-expanded', String(open)); toggle.innerHTML = open ? cross : bars; }
   };

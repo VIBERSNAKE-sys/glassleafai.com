@@ -11,7 +11,12 @@
   };
   const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
   const DAYNAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
-  const DAYW = [0.15,0.16,0.18,0.17,0.34];
+  // The day each late job was due, one entry a week (0 is Monday, 4 is Friday). Each entry has as many days as that week has late jobs.
+  const LATE_DUE = {
+    signs: ["144", "034", "24", "134", "024", "34", "24", "4", "1", "4", "2", "3"],
+    print: ["01244", "013444", "02344", "112344", "02444", "013344", "0244", "134", "24", "03", "124", "24"],
+    wraps: ["4", "13", "2", "04", "4", "23", "4", "1", "", "0", "", "4"]
+  };
 
   const $ = (id) => document.getElementById(id);
   const fmt = (n) => Math.round(n).toLocaleString("en-US");
@@ -32,35 +37,59 @@
       return { i, week: w, jobsIn, quotes, finished, late, repeat, ontime: finished - late };
     });
   }
-  function before() { // the six weeks before proof reminders, for the same work types
+  function lateRate(from, to) { // for the same work types
     const keys = who === "all" ? Object.keys(P) : [who];
     let b = 0, m = 0;
-    for (let i = 0; i < PROOF_REMINDERS; i++) keys.forEach((k) => { b += P[k].finished[i]; m += P[k].late[i]; });
+    for (let i = from; i < to; i++) keys.forEach((k) => { b += P[k].finished[i]; m += P[k].late[i]; });
     return pct(m, b);
   }
-  function byDay(rows) { // largest remainder, so the five days add up to the total
-    const total = rows.reduce((s, r) => s + r.late, 0);
-    const raw = DAYW.map((w) => w * total), out = raw.map(Math.floor);
-    let left = total - out.reduce((a, b) => a + b, 0);
-    raw.map((v, i) => [v - Math.floor(v), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { out[i]++; left--; } });
+  function byDay(rows) { // counted from the jobs themselves, so the work types always add up to "All work"
+    const out = [0, 0, 0, 0, 0];
+    (who === "all" ? Object.keys(P) : [who]).forEach((k) => rows.forEach((r) => [...LATE_DUE[k][r.i]].forEach((day) => { out[+day]++; })));
     return out;
   }
 
-  function showTip(html, x, y) {
-    tip.innerHTML = html; tip.hidden = false;
-    const r = tip.getBoundingClientRect();
-    let left = x + 14, top = y - r.height - 12;
-    if (left + r.width > innerWidth - 8) left = x - r.width - 14;
-    if (top < 8) top = y + 16;
-    tip.style.left = Math.max(8, left) + "px"; tip.style.top = top + "px";
+  // The numbers sit right above their bar, so the pointer can move onto them. A bar shows its numbers while the pointer
+  // is on it or it has the focus (or was tapped); the pointer wins. Escape hides them until the next bar.
+  let hideTimer, current = null, hovered = null, held = null, dismissed = false;
+  function place() {
+    const b = current.hit.getBoundingClientRect(), r = tip.getBoundingClientRect();
+    const left = Math.min(b.left + b.width / 2 - r.width / 2, document.documentElement.clientWidth - r.width - 8);
+    const above = b.top - r.height + 2;
+    tip.style.left = Math.max(8, left) + "px"; tip.style.top = (above < 8 ? b.bottom - 2 : above) + "px";
   }
-  function hideTip() { tip.hidden = true; }
+  function update() {
+    const next = dismissed ? null : hovered || held;
+    if (next !== current) {
+      if (current) current.g.classList.remove("is-hover");
+      current = next;
+      if (!next) { tip.hidden = true; return; }
+      next.g.classList.add("is-hover");
+      tip.innerHTML = next.html; tip.hidden = false;
+    }
+    if (current) place();
+  }
+  const leave = () => { clearTimeout(hideTimer); hideTimer = setTimeout(() => { hovered = null; update(); }, 200); };
+  tip.addEventListener("pointerenter", () => clearTimeout(hideTimer));
+  tip.addEventListener("pointerleave", leave);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { dismissed = true; update(); } });
+  document.addEventListener("pointerdown", (e) => { if (!e.target.closest(".hit, #db-tip")) { held = null; update(); } });
   function hook(g, html) {
-    const hit = g.querySelector(".hit");
-    const on = (e) => { g.classList.add("is-hover"); const b = hit.getBoundingClientRect(); showTip(html, e && e.clientX != null ? e.clientX : b.left + b.width / 2, e && e.clientY != null ? e.clientY : b.top + 40); };
-    const off = () => { g.classList.remove("is-hover"); hideTip(); };
-    hit.addEventListener("pointermove", on); hit.addEventListener("pointerleave", off);
-    hit.addEventListener("focus", () => on()); hit.addEventListener("blur", off);
+    const bar = { g, html, hit: g.querySelector(".hit") }, hit = bar.hit;
+    hit.addEventListener("pointerenter", () => { clearTimeout(hideTimer); hovered = bar; dismissed = false; update(); });
+    hit.addEventListener("pointerleave", leave);
+    const hold = () => { held = bar; dismissed = false; update(); };
+    hit.addEventListener("focus", hold); hit.addEventListener("click", hold);
+    hit.addEventListener("blur", () => { if (held === bar) { held = null; update(); } });
+  }
+  // Redrawing replaces every bar, so the old numbers go first, and a focused bar gets its focus back.
+  function redraw(draw) {
+    const hits = () => [...document.querySelectorAll("#db-weeks .hit, #db-days .hit")];
+    const at = hits().indexOf(document.activeElement), wasDismissed = dismissed;
+    clearTimeout(hideTimer); hovered = held = null; update();
+    draw();
+    const again = at < 0 ? null : hits()[at];
+    if (again) { again.focus({ preventScroll: true }); dismissed = wasDismissed; update(); }
   }
   // a bar whose top corners are rounded (4px) and whose foot sits square on the baseline
   function topRounded(x, y, w, h, r) {
@@ -127,11 +156,10 @@
     const days = byDay(rows);
     $("db-tiles").innerHTML =
       `<div class="db__tile"><p>Jobs finished</p><p class="v">${fmt(finished)}</p><p class="d">of these, ${fmt(late)} were late</p></div>` +
-      `<div class="db__tile"><p>Late jobs</p><p class="v">${pct(late, finished)}</p><p class="d">It was <b>${before()}</b> in the 6 weeks before proof reminders</p></div>` +
+      `<div class="db__tile"><p>Late jobs, ${weeks === 12 ? "all 12" : "last " + weeks} weeks</p><p class="v">${pct(late, finished)}</p><p class="d"><b>${lateRate(0, PROOF_REMINDERS)}</b> in the 6 weeks before proof reminders, <b>${lateRate(PROOF_REMINDERS, 12)}</b> in the 6 weeks after</p></div>` +
       `<div class="db__tile"><p>Quotes sent</p><p class="v">${fmt(quotes)}</p><p class="d">over ${weeks} weeks</p></div>` +
       `<div class="db__tile"><p>Jobs from repeat customers</p><p class="v">${fmt(repeat)}</p><p class="d">of ${fmt(jobsIn)} jobs that came in</p></div>`;
-    drawWeeks(rows);
-    drawDays(days);
+    redraw(() => { drawWeeks(rows); drawDays(days); });
     let t = '<caption class="sr-only">Weekly numbers</caption><thead><tr><th scope="col">Week of</th>' + ["Jobs in", "Quotes sent", "Finished", "Late", "Late rate", "Repeat customers"].map((label) => `<th class="num" scope="col">${label}</th>`).join("") + '</tr></thead><tbody>';
     rows.forEach((r) => (t += `<tr><td>${r.week}${r.i === PROOF_REMINDERS ? " (proof reminders start)" : ""}</td><td class="num">${r.jobsIn}</td><td class="num">${r.quotes}</td><td class="num">${r.finished}</td><td class="num">${r.late}</td><td class="num">${pct(r.late, r.finished)}</td><td class="num">${r.repeat}</td></tr>`));
     $("db-table").innerHTML = t + "</tbody>";
@@ -144,6 +172,6 @@
     render();
   }));
   let raf; new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); }).observe($("db-weeks"));
-  addEventListener("scroll", hideTip, { passive: true });
+  addEventListener("scroll", () => { if (current) place(); }, { passive: true });
   render();
 })();

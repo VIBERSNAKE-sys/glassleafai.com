@@ -126,9 +126,8 @@ html .ws-cta .btn--secondary:is(:hover, :focus-visible) { background: var(--p-in
 }
 .qt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--card-gap); align-items: start; }
 @media (max-width: 1023px) { .qt { grid-template-columns: 1fr; } }
-.qt__notes { width: 100%; box-sizing: border-box; min-height: 230px; resize: vertical; padding: var(--s-4); border-radius: var(--r-md); border: 1px solid var(--line-strong);
+.qt__notes { width: 100%; box-sizing: border-box; margin: 0; white-space: pre-line; min-height: 230px; padding: var(--s-4); border-radius: var(--r-md); border: 1px solid var(--line-strong);
   background: #fffdf6; color: var(--ink); font: 15px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; }
-.qt__notes:focus { outline: 2px solid var(--action); outline-offset: 1px; }
 .qt__actions { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-4); align-items: center; margin-top: var(--s-4); }
 .qt__hint { font-size: 12.5px; color: var(--muted); line-height: 1.45; flex: 1 1 220px; }
 .qt__head { display: flex; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; padding-bottom: var(--s-4); border-bottom: 1px solid var(--line); }
@@ -177,11 +176,12 @@ html .ws-cta .btn--secondary:is(:hover, :focus-visible) { background: var(--p-in
 .db__plot .grid line { stroke: rgb(21 60 50 / .09); }
 .db__plot .hit { fill: transparent; cursor: pointer; }
 .db__plot .hit:focus { outline: none; }
+.db__plot .hit:focus-visible { stroke: #17675c; stroke-width: 2.5; }
 .db__plot g.bar.is-hover .hl { fill: rgb(21 60 50 / .05); }
 .db__plot .note-line { stroke: #6b7f78; stroke-dasharray: 3 4; }
 .db__plot .note-text { fill: var(--ink); font-weight: 600; }
 .db__plot .val { fill: var(--ink); font-weight: 600; }
-.db__tip { position: fixed; z-index: 60; pointer-events: none; background: #153c32; color: #f3f8f4; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5;
+.db__tip { position: fixed; z-index: 60; background: #153c32; color: #f3f8f4; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5;
   box-shadow: 0 10px 24px -10px rgb(0 0 0 / .45); min-width: 150px; font-variant-numeric: tabular-nums; }
 .db__tip b { display: block; font-weight: 600; margin-bottom: 2px; }
 .db__tip i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
@@ -235,6 +235,3 @@ html .ws-cta .btn--secondary:is(:hover, :focus-visible) { background: var(--p-in
   .qt__notes, .ws-select { font-size: 16px; }
   .seg button { min-height: 44px; }
 }
-@media (max-width: 639px) { .qt__notes { min-height: 310px; } }   /* the sample notes wrap to more lines at 16px */
-@media (max-width: 389px) { .qt__notes { min-height: 360px; } }
-@media (max-width: 359px) { .qt__notes { min-height: 416px; } }
